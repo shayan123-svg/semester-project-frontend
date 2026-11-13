@@ -1,8 +1,11 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { motion } from "motion/react";
 import { AlertTriangle, Inbox, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** Consistent empty state explaining missing data or active filters. */
+/** Consistent glass empty state explaining missing data or active filters. */
 export function EmptyState({
   title,
   description,
@@ -19,11 +22,11 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center rounded-[8px] border border-dashed border-border bg-muted/40 px-6 py-10 text-center",
+        "glass-inset flex flex-col items-center justify-center rounded-2xl border-dashed px-6 py-10 text-center",
         className
       )}
     >
-      <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-[6px] border border-border bg-card text-muted-foreground">
+      <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full border border-white/60 bg-white/60 text-muted-foreground shadow-sm dark:border-white/[0.08] dark:bg-white/[0.06]">
         {icon ?? <Inbox className="h-4 w-4" aria-hidden="true" />}
       </div>
       <p className="text-sm font-semibold text-foreground">{title}</p>
@@ -35,7 +38,7 @@ export function EmptyState({
   );
 }
 
-/** Explicit loading state matching panel geometry. */
+/** Explicit glass loading state matching panel geometry. */
 export function LoadingState({
   message = "Synchronizing telemetry...",
   className,
@@ -48,7 +51,7 @@ export function LoadingState({
       role="status"
       aria-live="polite"
       className={cn(
-        "flex items-center gap-2.5 rounded-[8px] border border-border bg-card px-4 py-3 text-[13px] text-muted-foreground",
+        "glass-panel flex items-center gap-2.5 rounded-full px-4 py-3 text-[13px] text-muted-foreground",
         className
       )}
     >
@@ -58,7 +61,7 @@ export function LoadingState({
   );
 }
 
-/** Explicit inline error/notice banner with optional action. */
+/** Explicit inline glass error/notice banner with optional action. */
 export function ErrorBanner({
   title,
   message,
@@ -74,13 +77,17 @@ export function ErrorBanner({
 }) {
   const isWarning = tone === "warning";
   return (
-    <div
+    <motion.div
+      layout
+      initial={{ opacity: 0, y: -8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ type: "spring", stiffness: 380, damping: 30 }}
       role="alert"
       className={cn(
-        "flex flex-col gap-3 rounded-[8px] border px-4 py-3 sm:flex-row sm:items-center sm:justify-between",
+        "flex flex-col gap-3 rounded-2xl border px-4 py-3 backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between",
         isWarning
-          ? "border-status-warning/35 bg-status-warning/8 text-foreground"
-          : "border-status-danger/35 bg-status-danger/8 text-foreground",
+          ? "border-status-warning/30 bg-status-warning/10"
+          : "border-status-danger/30 bg-status-danger/10",
         className
       )}
     >
@@ -98,6 +105,6 @@ export function ErrorBanner({
         </div>
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}
-    </div>
+    </motion.div>
   );
 }

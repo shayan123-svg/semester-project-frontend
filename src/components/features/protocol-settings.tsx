@@ -90,7 +90,7 @@ export function ProtocolSettings() {
                 value={draftUrl}
                 onChange={(e) => setDraftUrl(e.target.value)}
                 placeholder="http://localhost:8000/agui"
-                className="h-9 rounded-[6px] border border-input bg-background px-3 font-mono text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="h-9 rounded-full border border-white/55 bg-[var(--glass-weak)] px-3.5 font-mono text-xs text-foreground placeholder:text-muted-foreground backdrop-blur-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-white/[0.08]"
               />
             </div>
 
@@ -113,7 +113,7 @@ export function ProtocolSettings() {
             </div>
           </form>
 
-          <div className="rounded-[6px] border border-border bg-muted/40 p-3 text-xs">
+          <div className="glass-inset rounded-xl p-3 text-xs">
             <div className="flex items-center justify-between">
               <span className="text-muted-foreground">Current Store Status</span>
               <StatusBadge tone={endpointUrl ? "success" : "warning"}>
@@ -137,7 +137,7 @@ export function ProtocolSettings() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3 text-[13px] text-muted-foreground">
-          <div className="rounded-[6px] border border-border bg-background p-3 font-mono text-xs text-foreground">
+          <div className="glass-inset rounded-xl p-3 font-mono text-xs text-foreground">
             <p>@ag-ui/core: 1.0.4</p>
             <p>@ag-ui/client: 1.0.4 (HttpAgent)</p>
             <p>fast-json-patch: 3.1.1 (RFC 6902 STATE_DELTA)</p>

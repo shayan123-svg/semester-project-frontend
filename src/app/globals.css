@@ -3,68 +3,94 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f7f6f2;
-  --foreground: #14171a;
-  --card: #ffffff;
-  --card-foreground: #14171a;
-  --popover: #ffffff;
-  --popover-foreground: #14171a;
-  --primary: #0f6b66;
+  --background: #eef2f8;
+  --foreground: #10151d;
+  --card: rgba(255, 255, 255, 0.62);
+  --card-foreground: #10151d;
+  --popover: rgba(255, 255, 255, 0.82);
+  --popover-foreground: #10151d;
+  --primary: #0a84ff;
   --primary-foreground: #ffffff;
-  --secondary: #eceae2;
-  --secondary-foreground: #1e2429;
-  --muted: #f1efe8;
-  --muted-foreground: #5a636b;
-  --accent: #e6f1ef;
-  --accent-foreground: #0b4f4b;
-  --destructive: #b91c1c;
+  --primary-from: #3da0ff;
+  --primary-to: #0a84ff;
+  --secondary: rgba(255, 255, 255, 0.55);
+  --secondary-foreground: #1c2430;
+  --muted: rgba(15, 23, 42, 0.05);
+  --muted-foreground: #5b6575;
+  --accent: rgba(10, 132, 255, 0.1);
+  --accent-foreground: #0b5cad;
+  --destructive: #e5484d;
   --destructive-foreground: #ffffff;
-  --border: #e2e0d8;
-  --input: #d5d2c8;
-  --ring: #0f6b66;
+  --border: rgba(255, 255, 255, 0.65);
+  --input: rgba(15, 23, 42, 0.14);
+  --ring: #0a84ff;
+
+  /* Liquid Glass recipe tokens */
+  --glass: rgba(255, 255, 255, 0.58);
+  --glass-strong: rgba(255, 255, 255, 0.78);
+  --glass-weak: rgba(255, 255, 255, 0.42);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --glass-shadow: 0 8px 32px -12px rgba(31, 41, 55, 0.18);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
 
   --status-success: #15803d;
   --status-warning: #b45309;
-  --status-danger: #b91c1c;
-  --status-info: #1d5b8c;
+  --status-danger: #e5484d;
+  --status-info: #1d6fb8;
 
-  --chart-1: #0f6b66;
-  --chart-2: #c26d1b;
-  --chart-3: #2b5b84;
-  --chart-4: #b84a39;
-  --chart-5: #6d597a;
-  --chart-6: #4c7a57;
+  --chart-1: #0d9488;
+  --chart-2: #d97706;
+  --chart-3: #2563eb;
+  --chart-4: #e1543f;
+  --chart-5: #8b5cf6;
+  --chart-6: #16a34a;
 
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
 }
 
 .dark {
-  --background: #0e1113;
-  --foreground: #eceff2;
-  --card: #151a1e;
-  --card-foreground: #eceff2;
-  --popover: #1a2025;
-  --popover-foreground: #eceff2;
-  --primary: #24a89e;
-  --primary-foreground: #071716;
-  --secondary: #1e252b;
-  --secondary-foreground: #dce2e7;
-  --muted: #1a2026;
-  --muted-foreground: #96a1ab;
-  --accent: #163331;
-  --accent-foreground: #99e6df;
-  --destructive: #dc2626;
+  --background: #0a0e14;
+  --foreground: #e8edf4;
+  --card: rgba(24, 30, 38, 0.58);
+  --card-foreground: #e8edf4;
+  --popover: rgba(26, 32, 40, 0.85);
+  --popover-foreground: #e8edf4;
+  --primary: #0a84ff;
+  --primary-foreground: #ffffff;
+  --primary-from: #0a84ff;
+  --primary-to: #0060df;
+  --secondary: rgba(255, 255, 255, 0.07);
+  --secondary-foreground: #d9e0e8;
+  --muted: rgba(255, 255, 255, 0.06);
+  --muted-foreground: #93a0b0;
+  --accent: rgba(10, 132, 255, 0.16);
+  --accent-foreground: #7cc0ff;
+  --destructive: #ff6369;
   --destructive-foreground: #ffffff;
-  --border: #262e35;
-  --input: #313b44;
-  --ring: #24a89e;
+  --border: rgba(255, 255, 255, 0.09);
+  --input: rgba(255, 255, 255, 0.16);
+  --ring: #0a84ff;
+
+  --glass: rgba(24, 30, 38, 0.55);
+  --glass-strong: rgba(30, 37, 46, 0.75);
+  --glass-weak: rgba(24, 30, 38, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px -12px rgba(0, 0, 0, 0.5);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.07);
 
   --status-success: #22c55e;
   --status-warning: #f59e0b;
-  --status-danger: #ef4444;
+  --status-danger: #ff6369;
   --status-info: #60a5fa;
+
+  --chart-1: #2dd4bf;
+  --chart-2: #fbbf24;
+  --chart-3: #60a5fa;
+  --chart-4: #f87171;
+  --chart-5: #a78bfa;
+  --chart-6: #4ade80;
 }
 
 @theme inline {
@@ -100,28 +126,186 @@
   --color-chart-5: var(--chart-5);
   --color-chart-6: var(--chart-6);
 
-  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
+/* ---------- Liquid Glass recipes ---------- */
+
+.glass-panel {
+  background: var(--glass);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+}
+
+.glass-bar {
+  background: var(--glass-weak);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight);
+}
+
+.glass-pop {
+  background: var(--popover);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 16px 48px -12px rgba(15, 23, 42, 0.25),
+    var(--glass-highlight);
+}
+
+.glass-inset {
+  background: rgba(15, 23, 42, 0.04);
+  border: 1px solid var(--glass-border);
+}
+
+.dark .glass-inset {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* Primary tinted glass action (iOS-style) */
+.btn-primary-glass {
+  background: linear-gradient(180deg, var(--primary-from), var(--primary-to));
+  box-shadow:
+    0 4px 16px -2px rgba(10, 132, 255, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-destructive-glass {
+  background: linear-gradient(180deg, #ff6b70, #e5484d);
+  box-shadow:
+    0 4px 16px -2px rgba(229, 72, 77, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- Aurora canvas (drifting color mesh behind the glass) ---------- */
+
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aurora::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      42rem 42rem at 12% -8%,
+      rgba(147, 197, 253, 0.35),
+      transparent 65%
+    ),
+    radial-gradient(
+      38rem 38rem at 88% 4%,
+      rgba(165, 243, 252, 0.32),
+      transparent 65%
+    ),
+    radial-gradient(
+      40rem 40rem at 78% 88%,
+      rgba(196, 181, 253, 0.28),
+      transparent 65%
+    ),
+    radial-gradient(
+      36rem 36rem at 8% 92%,
+      rgba(253, 230, 199, 0.3),
+      transparent 65%
+    );
+}
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(72px);
+  opacity: 0.5;
+  will-change: transform;
+}
+
+.aurora-blob-1 {
+  top: -12%;
+  left: 18%;
+  width: 34rem;
+  height: 34rem;
+  background: radial-gradient(
+    circle,
+    rgba(59, 130, 246, 0.28),
+    transparent 70%
+  );
+  animation: aurora-drift-1 52s ease-in-out infinite alternate;
+}
+
+.aurora-blob-2 {
+  top: 30%;
+  right: -10%;
+  width: 30rem;
+  height: 30rem;
+  background: radial-gradient(
+    circle,
+    rgba(45, 212, 191, 0.24),
+    transparent 70%
+  );
+  animation: aurora-drift-2 64s ease-in-out infinite alternate;
+}
+
+.aurora-blob-3 {
+  bottom: -18%;
+  left: 32%;
+  width: 32rem;
+  height: 32rem;
+  background: radial-gradient(
+    circle,
+    rgba(167, 139, 250, 0.22),
+    transparent 70%
+  );
+  animation: aurora-drift-3 58s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-drift-1 {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(14rem, 8rem, 0) scale(1.15);
+  }
+}
+
+@keyframes aurora-drift-2 {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  to {
+    transform: translate3d(-12rem, -6rem, 0) scale(0.95);
+  }
+}
+
+@keyframes aurora-drift-3 {
+  from {
+    transform: translate3d(0, 0, 0) scale(0.95);
+  }
+  to {
+    transform: translate3d(8rem, -10rem, 0) scale(1.1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  .aurora-blob {
+    animation: none !important;
   }
 }

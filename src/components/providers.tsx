@@ -18,7 +18,7 @@ export function Providers({ children }: { children: ReactNode }) {
           toastOptions={{
             classNames: {
               toast:
-                "!bg-card !text-card-foreground !border !border-border !rounded-lg !shadow-md !font-sans",
+                "!bg-white/80 !backdrop-blur-2xl !text-foreground !border !border-white/60 !rounded-2xl !shadow-lg !font-sans dark:!bg-[#1a2025]/85 dark:!border-white/10",
               description: "!text-muted-foreground",
             },
           }}

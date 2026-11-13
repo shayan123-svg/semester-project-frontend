@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Drawer } from "vaul";
+import { motion } from "motion/react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -19,6 +20,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/state-views";
+import { ZoneIcon } from "@/components/features/pakistan-map";
 
 /** Searchable REWD-P city & data-quality inventory with Vaul detail drawer. */
 export function DatasetExplorer() {
@@ -73,7 +75,7 @@ export function DatasetExplorer() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Filter city, climate, or anomaly..."
                 aria-label="Filter REWD-P dataset audit rows"
-                className="h-9 w-60 rounded-[6px] border border-input bg-background pl-8 pr-3 text-[13px] text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="h-9 w-60 rounded-full border border-white/55 bg-[var(--glass-weak)] pl-8 pr-3 text-[13px] text-foreground placeholder:text-muted-foreground backdrop-blur-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-white/[0.08]"
               />
             </div>
             {selectedCity !== "all" || query ? (
@@ -112,23 +114,35 @@ export function DatasetExplorer() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border">
-                  {filteredCities.map((city) => {
+                  {filteredCities.map((city, index) => {
                     const isFocused = selectedCity === city.id;
                     return (
-                      <tr
+                      <motion.tr
                         key={city.id}
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          duration: 0.25,
+                          delay: Math.min(index * 0.05, 0.3),
+                          ease: "easeOut",
+                        }}
                         onClick={() => setInspectedCity(city)}
-                        className={`cursor-pointer transition-colors hover:bg-muted/40 ${
-                          isFocused ? "bg-accent/40" : ""
+                        className={`cursor-pointer transition-colors hover:bg-white/50 dark:hover:bg-white/[0.05] ${
+                          isFocused ? "bg-primary/[0.06]" : ""
                         }`}
                       >
                         <td className="px-4 py-3 font-medium text-foreground">
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-2.5">
                             <span
                               aria-hidden="true"
-                              className="h-2.5 w-2.5 rounded-full shrink-0"
-                              style={{ backgroundColor: city.chartColorHex }}
-                            />
+                              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
+                              style={{
+                                backgroundColor: `${city.chartColorHex}1f`,
+                                color: city.chartColorHex,
+                              }}
+                            >
+                              <ZoneIcon cityId={city.id} className="h-4 w-4" />
+                            </span>
                             <div>
                               <p className="font-semibold">{city.name}</p>
                               <p className="text-xs font-normal text-muted-foreground">
@@ -179,7 +193,7 @@ export function DatasetExplorer() {
                             Details
                           </Button>
                         </td>
-                      </tr>
+                      </motion.tr>
                     );
                   })}
                 </tbody>
@@ -197,14 +211,24 @@ export function DatasetExplorer() {
         }}
       >
         <Drawer.Portal>
-          <Drawer.Overlay className="fixed inset-0 z-40 bg-black/40" />
-          <Drawer.Content className="fixed inset-x-0 bottom-0 z-50 mx-auto max-w-2xl rounded-t-[12px] border border-border bg-card p-6 text-card-foreground shadow-md outline-none">
-            <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-border" />
+          <Drawer.Overlay className="fixed inset-0 z-40 bg-slate-900/25 backdrop-blur-sm" />
+          <Drawer.Content className="fixed inset-x-0 bottom-0 z-50 mx-auto max-w-2xl rounded-t-[24px] border border-white/60 bg-white/80 p-6 text-card-foreground shadow-[0_-16px_48px_-12px_rgba(15,23,42,0.25)] outline-none backdrop-blur-2xl dark:border-white/10 dark:bg-[#151a1e]/85">
+            <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-slate-900/15 dark:bg-white/20" />
             {inspectedCity ? (
               <div className="flex flex-col gap-4">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <Drawer.Title className="text-lg font-semibold text-foreground">
+                    <Drawer.Title className="flex items-center gap-2 text-lg font-semibold text-foreground">
+                      <span
+                        aria-hidden="true"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
+                        style={{
+                          backgroundColor: `${inspectedCity.chartColorHex}1f`,
+                          color: inspectedCity.chartColorHex,
+                        }}
+                      >
+                        <ZoneIcon cityId={inspectedCity.id} className="h-4 w-4" />
+                      </span>
                       {inspectedCity.name} — Dataset & Anomaly Profile
                     </Drawer.Title>
                     <Drawer.Description className="text-[13px] text-muted-foreground">
@@ -228,7 +252,7 @@ export function DatasetExplorer() {
                   <MetricMini label="Peak Solar" value={`${inspectedCity.maxSolarWm2} W/m²`} />
                 </div>
 
-                <div className="rounded-[6px] border border-border bg-muted/40 p-3.5 text-[13px]">
+                <div className="glass-inset rounded-xl p-3.5 text-[13px]">
                   <p className="font-semibold text-foreground">
                     Verified Audit & Data-Quality Findings
                   </p>
@@ -271,7 +295,7 @@ export function DatasetExplorer() {
 
 function MetricMini({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-[6px] border border-border bg-background p-2.5">
+    <div className="glass-inset rounded-xl p-2.5">
       <p className="text-[11px] text-muted-foreground">{label}</p>
       <p className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-foreground">
         {value}

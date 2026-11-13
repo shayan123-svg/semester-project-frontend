@@ -14,6 +14,7 @@ import {
   YAxis,
 } from "recharts";
 import { ArrowUpRight, RotateCcw } from "lucide-react";
+import { motion } from "motion/react";
 import { toast } from "sonner";
 import {
   REWDP_CITY_BASELINES,
@@ -31,7 +32,9 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { SimpleSelect } from "@/components/ui/select";
+import { GlassSegmented } from "@/components/ui/glass-segmented";
 import { ErrorBanner } from "@/components/ui/state-views";
+import { GeographySection } from "@/components/features/pakistan-map";
 
 type ChartMetric = "tempMeanC" | "humidityMeanPct" | "windMeanKmh" | "totalPrecipMm";
 
@@ -114,43 +117,22 @@ export function OverviewDashboard() {
         />
       ) : null}
 
-      {/* Shared-state scope filter strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[8px] border border-border bg-card px-4 py-3">
-        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="City shared-state scope">
-          <button
-            type="button"
-            onClick={() => handleCitySelect("all")}
-            className={`rounded-[6px] px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-              selectedCity === "all"
-                ? "bg-primary text-primary-foreground"
-                : "bg-muted text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            All Cities (6)
-          </button>
-          {REWDP_CITY_BASELINES.map((city) => {
-            const active = selectedCity === city.id;
-            return (
-              <button
-                key={city.id}
-                type="button"
-                onClick={() => handleCitySelect(city.id)}
-                className={`inline-flex items-center gap-1.5 rounded-[6px] px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                  active
-                    ? "bg-accent text-accent-foreground border border-primary/30"
-                    : "bg-muted text-muted-foreground hover:text-foreground border border-transparent"
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className="h-2 w-2 rounded-full shrink-0"
-                  style={{ backgroundColor: city.chartColorHex }}
-                />
-                {city.name}
-              </button>
-            );
-          })}
-        </div>
+      {/* Shared-state scope segmented control (sliding glass thumb) */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <GlassSegmented
+          ariaLabel="City shared-state scope"
+          layoutId="city-scope-thumb"
+          value={selectedCity}
+          onChange={(next) => handleCitySelect(next as "all" | CityId)}
+          options={[
+            { value: "all", label: "All Cities (6)" },
+            ...REWDP_CITY_BASELINES.map((city) => ({
+              value: city.id,
+              label: city.name,
+              color: city.chartColorHex,
+            })),
+          ]}
+        />
 
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <StatusBadge tone="primary">
@@ -169,8 +151,9 @@ export function OverviewDashboard() {
         </div>
       </div>
 
-      {/* Dynamic KPI Strip */}
+      {/* Dynamic KPI Strip (staggered spring entrance) */}
       <section aria-label="Telemetry summary metrics" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <RiseIn delay={0}>
         <Card>
           <CardContent className="pt-4">
             <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
@@ -190,7 +173,9 @@ export function OverviewDashboard() {
             </p>
           </CardContent>
         </Card>
+        </RiseIn>
 
+        <RiseIn delay={1}>
         <Card>
           <CardContent className="pt-4">
             <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
@@ -208,7 +193,9 @@ export function OverviewDashboard() {
             </p>
           </CardContent>
         </Card>
+        </RiseIn>
 
+        <RiseIn delay={2}>
         <Card>
           <CardContent className="pt-4">
             <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
@@ -233,7 +220,9 @@ export function OverviewDashboard() {
             </p>
           </CardContent>
         </Card>
+        </RiseIn>
 
+        <RiseIn delay={3}>
         <Card>
           <CardContent className="pt-4">
             <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
@@ -276,16 +265,18 @@ export function OverviewDashboard() {
             </p>
           </CardContent>
         </Card>
+        </RiseIn>
       </section>
 
       {/* Standout visual section: 6-city meteorological comparison */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
+        <RiseIn delay={4} className="lg:col-span-2">
+        <Card className="lg:col-span-2 h-full">
           <CardHeader className="flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <CardTitle>6-City Meteorological Comparison (REWD-P)</CardTitle>
               <CardDescription>
-                Click a bar or city pill above to synchronize `selectedCity` across the
+                Click a bar or city segment above to synchronize `selectedCity` across the
                 AG-UI shared state.
               </CardDescription>
             </div>
@@ -339,7 +330,7 @@ export function OverviewDashboard() {
                   />
                   <Bar
                     dataKey={chartMetric}
-                    radius={[4, 4, 0, 0]}
+                    radius={[6, 6, 0, 0]}
                     onClick={(entry) => {
                       const id = entry?.payload?.id as CityId | undefined;
                       if (id) handleCitySelect(id);
@@ -363,9 +354,11 @@ export function OverviewDashboard() {
             </div>
           </CardContent>
         </Card>
+        </RiseIn>
 
         {/* Quiet supporting panel: Shared-state readout & next actions */}
-        <Card>
+        <RiseIn delay={5} className="h-full">
+        <Card className="h-full">
           <CardHeader>
             <CardTitle>Active AG-UI Context</CardTitle>
             <CardDescription>
@@ -373,7 +366,7 @@ export function OverviewDashboard() {
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-3">
-            <div className="rounded-[6px] border border-border bg-muted/50 p-3 font-mono text-xs leading-relaxed">
+            <div className="glass-inset rounded-xl p-3 font-mono text-xs leading-relaxed">
               <div className="flex justify-between py-0.5">
                 <span className="text-muted-foreground">selectedCity</span>
                 <span className="font-medium text-foreground">{selectedCity}</span>
@@ -397,7 +390,7 @@ export function OverviewDashboard() {
             </div>
 
             {focusedCity ? (
-              <div className="rounded-[6px] border border-border p-3 text-xs">
+              <div className="glass-inset rounded-xl p-3 text-xs">
                 <p className="font-semibold text-foreground">
                   {focusedCity.name} Audit Note
                 </p>
@@ -426,7 +419,38 @@ export function OverviewDashboard() {
             </div>
           </CardContent>
         </Card>
+        </RiseIn>
       </div>
+
+      {/* Geographic reference: stylized Pakistan map + 6-city climate & demand profiles */}
+      <GeographySection />
     </div>
+  );
+}
+
+/** Spring entrance wrapper used to stagger panel reveals. */
+function RiseIn({
+  delay = 0,
+  className,
+  children,
+}: {
+  delay?: number;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: 18, scale: 0.98 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{
+        type: "spring",
+        stiffness: 260,
+        damping: 26,
+        delay: 0.05 * delay,
+      }}
+    >
+      {children}
+    </motion.div>
   );
 }

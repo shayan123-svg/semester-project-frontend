@@ -49,7 +49,7 @@ function getStatusBadgeProps(status: ReturnType<typeof useAguiStore.getState>["c
   }
 }
 
-/** Persistent Editorial Grid Telemetry shell with collapsible sidebar, mobile drawer, and ⌘K palette. */
+/** Liquid-glass shell with translucent collapsible sidebar, mobile drawer, and ⌘K palette. */
 export function AppShell({
   title,
   description,
@@ -94,13 +94,13 @@ export function AppShell({
             onClick={onNavigate}
             title={isCompact ? item.label : undefined}
             className={cn(
-              "group flex items-center gap-2.5 rounded-[6px] px-2.5 py-2 text-[13px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "group flex items-center gap-2.5 rounded-full px-3 py-2 text-[13px] font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
               active
-                ? "bg-accent text-accent-foreground border border-primary/20"
-                : "text-muted-foreground hover:bg-secondary/70 hover:text-foreground border border-transparent"
+                ? "bg-white/85 text-foreground shadow-[0_2px_10px_rgba(15,23,42,0.1),inset_0_1px_0_rgba(255,255,255,0.9)] dark:bg-white/[0.12]"
+                : "text-muted-foreground hover:bg-white/45 hover:text-foreground dark:hover:bg-white/[0.07]"
             )}
           >
-            <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <Icon className={cn("h-4 w-4 shrink-0", active && "text-primary")} aria-hidden="true" />
             {!isCompact ? (
               <span className="flex flex-col leading-tight min-w-0">
                 <span className="truncate">{item.label}</span>
@@ -116,20 +116,20 @@ export function AppShell({
   );
 
   return (
-    <div className="min-h-screen flex bg-background text-foreground">
-      {/* Desktop collapsible sidebar */}
+    <div className="min-h-screen flex bg-transparent text-foreground">
+      {/* Desktop collapsible glass sidebar */}
       <aside
         className={cn(
-          "hidden lg:flex flex-col shrink-0 border-r border-border bg-card transition-[width] duration-200",
+          "glass-bar hidden lg:flex flex-col shrink-0 border-y-0 border-l-0 rounded-none transition-[width] duration-200",
           collapsed ? "w-[64px]" : "w-[240px]"
         )}
       >
-        <div className="flex h-[52px] items-center justify-between border-b border-border px-3">
+        <div className="flex h-[52px] items-center justify-between border-b border-white/40 px-3 dark:border-white/[0.06]">
           <Link
             href="/"
-            className="flex items-center gap-2 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-[4px]"
+            className="flex items-center gap-2 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full"
           >
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] bg-primary text-primary-foreground">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full btn-primary-glass text-primary-foreground">
               <Zap className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
             {!collapsed ? (
@@ -147,7 +147,7 @@ export function AppShell({
             type="button"
             onClick={() => setCollapsed((c) => !c)}
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className="flex h-7 w-7 items-center justify-center rounded-[4px] text-muted-foreground hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+            className="flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground hover:bg-white/55 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer dark:hover:bg-white/[0.08]"
           >
             {collapsed ? (
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -160,7 +160,7 @@ export function AppShell({
         <div className="flex-1 overflow-y-auto">{navContent(collapsed)}</div>
 
         {!collapsed ? (
-          <div className="border-t border-border p-3 text-[11px] text-muted-foreground">
+          <div className="border-t border-white/40 p-3 text-[11px] text-muted-foreground dark:border-white/[0.06]">
             <div className="flex items-center justify-between">
               <span>Shared State Rev</span>
               <span className="font-mono font-medium text-foreground tabular-nums">
@@ -179,8 +179,8 @@ export function AppShell({
 
       {/* Main content area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Top utility bar */}
-        <header className="sticky top-0 z-30 flex h-[52px] items-center justify-between gap-3 border-b border-border bg-card/95 px-4 backdrop-blur-xs sm:px-6">
+        {/* Floating top utility bar */}
+        <header className="sticky top-0 z-30 flex h-[52px] items-center justify-between gap-3 border-b border-white/40 bg-[var(--glass-weak)] px-4 backdrop-blur-2xl sm:px-6 dark:border-white/[0.06]">
           <div className="flex min-w-0 items-center gap-2.5">
             {/* Mobile drawer trigger */}
             <Drawer.Root open={mobileOpen} onOpenChange={setMobileOpen} direction="left">
@@ -195,11 +195,11 @@ export function AppShell({
                 </Button>
               </Drawer.Trigger>
               <Drawer.Portal>
-                <Drawer.Overlay className="fixed inset-0 z-40 bg-black/40" />
-                <Drawer.Content className="fixed inset-y-0 left-0 z-50 flex w-[260px] flex-col border-r border-border bg-card outline-none">
+                <Drawer.Overlay className="fixed inset-0 z-40 bg-slate-900/25 backdrop-blur-sm" />
+                <Drawer.Content className="glass-bar fixed inset-y-0 left-0 z-50 flex w-[260px] flex-col rounded-none border-y-0 border-l-0 outline-none">
                   <Drawer.Title className="sr-only">Navigation Menu</Drawer.Title>
-                  <div className="flex h-[52px] items-center gap-2 border-b border-border px-4">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-[6px] bg-primary text-primary-foreground">
+                  <div className="flex h-[52px] items-center gap-2 border-b border-white/40 px-4 dark:border-white/[0.06]">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full btn-primary-glass text-primary-foreground">
                       <Zap className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>
                     <span className="text-[13px] font-semibold">REWD-P Grid</span>
@@ -226,19 +226,19 @@ export function AppShell({
             <button
               type="button"
               onClick={() => setCmdOpen(true)}
-              className="hidden sm:inline-flex h-8 items-center gap-2 rounded-[6px] border border-border bg-background px-2.5 text-xs text-muted-foreground hover:text-foreground hover:border-foreground/25 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="hidden sm:inline-flex h-8 items-center gap-2 rounded-full border border-white/55 bg-[var(--glass-weak)] px-3 text-xs text-muted-foreground backdrop-blur-xl hover:text-foreground hover:bg-[var(--glass-strong)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-white/[0.08]"
               aria-label="Open command menu"
             >
               <Search className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Quick jump</span>
-              <kbd className="rounded-[4px] border border-border bg-muted px-1 font-mono text-[10px]">
+              <kbd className="rounded-full border border-white/55 bg-white/60 px-1.5 font-mono text-[10px] dark:border-white/[0.08] dark:bg-white/[0.06]">
                 ⌘K
               </kbd>
             </button>
 
             <Link
               href="/agent"
-              className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-[4px]"
+              className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full"
             >
               <StatusBadge tone={statusMeta.tone} dot>
                 {statusMeta.label}
@@ -263,8 +263,8 @@ export function AppShell({
         </header>
 
         <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
-          <div className="mb-6 flex flex-col gap-1 border-b border-border pb-4">
-            <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+          <div className="mb-6 flex flex-col gap-1 pb-4">
+            <h1 className="text-[26px] font-semibold tracking-[-0.02em] text-foreground">
               {title}
             </h1>
             {description ? (

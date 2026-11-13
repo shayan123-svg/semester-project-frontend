@@ -9,11 +9,10 @@ This is the primary instruction manual for every AI coding agent working on this
 
 ## 2. Design Philosophy
 
-Follow the mandatory principles in [implementation_plan.md](file:///home/shayan/Desktop/University%20Work/Assignments/Data_mining/semester_project/frontend/docs/implementation_plan.md):
+Follow the mandatory principles in [implementation_plan.md](file:///home/shayan/Desktop/University%20Work/Assignments/Data_mining/semester_project/frontend/docs/implementation_plan.md) and the current visual direction in [DESIGN_SYSTEM.md](file:///home/shayan/Desktop/University%20Work/Assignments/Data_mining/semester_project/frontend/docs/DESIGN_SYSTEM.md):
 
-- **Product quality over AI-generated appearance:** Avoid generic gradients, excessive glassmorphism, glowing borders, repetitive rounded card wrappers, oversized headings without hierarchy, decorative icons, or template dashboards. Every design decision must serve a purpose.
-- **One standout rule:** Each page or major section may have at most one distinctive visual feature. Components must not compete for attention.
-- **Consistency over component quantity:** Maintain a small set of well-designed, reusable components with consistent typography, spacing, colors, radii, shadows, motion, and states.
+- **Current direction — "Liquid Glass" (user-mandated, ADR-007):** Light-first iOS-style glassmorphism — translucent frosted panels, specular top-edge highlights, pill controls, soft aurora color-mesh canvas, spring motion. Use the glass recipes (`.glass-panel`, `.glass-bar`, `.glass-pop`, `.glass-inset`) from `src/app/globals.css` instead of inventing new surface styles.
+- **Restrained glass, never AI slop:** Glass is applied with discipline — max 2 font families (Geist Sans/Mono), at most one standout element per view, low-saturation aurora background so text contrast stays AA, purposeful spring motion only (no gratuitous looping animations).
 - **Real functionality over visual imitation:** Every interactive element must work. Never create fake buttons, dead links, non-functional tabs, fake loaders, toast-only actions, or mock AI activity presented as real backend activity.
 
 ## 3. Mandatory Pre-Session Reading Order

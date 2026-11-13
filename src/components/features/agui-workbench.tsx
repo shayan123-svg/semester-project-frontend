@@ -13,6 +13,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { toast } from "sonner";
+import { motion } from "motion/react";
 import { REWDP_CITY_BASELINES, type CityId } from "@/data/rewdp-reference";
 import {
   abortActiveAguiRun,
@@ -144,7 +145,7 @@ export function AguiWorkbench() {
           <CardContent className="flex flex-1 flex-col gap-4">
             {/* Pending Human-in-the-Loop Interrupt */}
             {pendingInterrupt && pendingInterrupt.interrupts.length > 0 ? (
-              <div className="rounded-[8px] border border-status-warning/40 bg-status-warning/8 p-4">
+              <div className="rounded-2xl border border-status-warning/40 bg-status-warning/10 p-4 backdrop-blur-xl">
                 <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
                   <ShieldAlert className="h-4 w-4 text-status-warning" aria-hidden="true" />
                   <span>Human Approval Required</span>
@@ -153,7 +154,7 @@ export function AguiWorkbench() {
                   The backend agent paused execution and requested confirmation before
                   proceeding.
                 </p>
-                <pre className="mt-2.5 overflow-x-auto rounded-[6px] border border-border bg-card p-2.5 font-mono text-[11px] text-foreground">
+                <pre className="mt-2.5 overflow-x-auto glass-inset rounded-xl p-2.5 font-mono text-[11px] text-foreground">
                   {JSON.stringify(pendingInterrupt.interrupts, null, 2)}
                 </pre>
                 <div className="mt-3 flex flex-col gap-2 sm:flex-row">
@@ -162,7 +163,7 @@ export function AguiWorkbench() {
                     value={approvalNote}
                     onChange={(e) => setApprovalNote(e.target.value)}
                     placeholder="Optional approval/rejection note..."
-                    className="h-9 flex-1 rounded-[6px] border border-input bg-card px-3 text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="h-9 flex-1 rounded-full border border-white/55 bg-[var(--glass-weak)] px-3.5 text-xs text-foreground placeholder:text-muted-foreground backdrop-blur-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-white/[0.08]"
                   />
                   <Button
                     variant="primary"
@@ -201,7 +202,7 @@ export function AguiWorkbench() {
             ) : null}
 
             {/* Message Thread */}
-            <div className="min-h-[300px] flex-1 space-y-3 overflow-y-auto rounded-[6px] border border-border bg-background p-3.5">
+            <div className="glass-inset min-h-[300px] flex-1 space-y-3 overflow-y-auto rounded-2xl p-3.5">
               {messages.length === 0 && !streamingTextBuffer ? (
                 <EmptyState
                   title="No AG-UI turns yet"
@@ -214,12 +215,15 @@ export function AguiWorkbench() {
               ) : (
                 <>
                   {messages.map((msg) => (
-                    <div
+                    <motion.div
                       key={msg.id}
-                      className={`rounded-[6px] border p-3 text-[13px] leading-relaxed ${
+                      initial={{ opacity: 0, y: 10, scale: 0.99 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      transition={{ type: "spring", stiffness: 320, damping: 28 }}
+                      className={`rounded-2xl border p-3 text-[13px] leading-relaxed ${
                         msg.role === "user"
-                          ? "ml-6 border-primary/25 bg-accent/40 text-foreground"
-                          : "mr-6 border-border bg-card text-card-foreground"
+                          ? "ml-6 border-primary/25 bg-primary/10 text-foreground"
+                          : "mr-6 border-white/55 bg-white/60 text-card-foreground dark:border-white/[0.08] dark:bg-white/[0.06]"
                       }`}
                     >
                       <div className="mb-1 flex items-center justify-between text-[11px] font-mono uppercase text-muted-foreground">
@@ -231,10 +235,10 @@ export function AguiWorkbench() {
                           ? msg.content
                           : JSON.stringify(msg.content)}
                       </p>
-                    </div>
+                    </motion.div>
                   ))}
                   {streamingTextBuffer ? (
-                    <div className="mr-6 rounded-[6px] border border-status-info/30 bg-card p-3 text-[13px] leading-relaxed">
+                    <div className="mr-6 rounded-2xl border border-status-info/30 bg-white/60 p-3 text-[13px] leading-relaxed backdrop-blur-xl dark:bg-white/[0.06]">
                       <div className="mb-1 font-mono text-[11px] uppercase text-status-info">
                         assistant · streaming
                       </div>
@@ -258,7 +262,7 @@ export function AguiWorkbench() {
                     : "Endpoint unconfigured — set URL in Protocol Config to send runs"
                 }
                 aria-label="Agent prompt input"
-                className="h-9 flex-1 rounded-[6px] border border-input bg-background px-3 text-[13px] text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+                className="h-9 flex-1 rounded-full border border-white/55 bg-[var(--glass-weak)] px-3.5 text-[13px] text-foreground placeholder:text-muted-foreground backdrop-blur-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60 dark:border-white/[0.08]"
               />
               <Button
                 type="submit"
@@ -385,7 +389,7 @@ export function AguiWorkbench() {
                   </div>
                 </div>
 
-                <label className="flex cursor-pointer items-center justify-between rounded-[6px] border border-border bg-muted/40 px-3 py-2 text-xs">
+                <label className="glass-inset flex cursor-pointer items-center justify-between rounded-full px-3.5 py-2 text-xs">
                   <span className="font-medium text-foreground">
                     Exclude flagged sensor spikes (e.g. Karachi 1079 hPa)
                   </span>
@@ -412,7 +416,7 @@ export function AguiWorkbench() {
                   <p className="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
                     Current `RewdpSharedState`
                   </p>
-                  <pre className="max-h-56 overflow-auto rounded-[6px] border border-border bg-background p-3 font-mono text-[11px] leading-relaxed text-foreground">
+                  <pre className="glass-inset max-h-56 overflow-auto rounded-xl p-3 font-mono text-[11px] leading-relaxed text-foreground">
                     {JSON.stringify(sharedState, null, 2)}
                   </pre>
                 </div>
@@ -422,7 +426,7 @@ export function AguiWorkbench() {
                     <p className="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
                       Last RFC 6902 Delta
                     </p>
-                    <pre className="max-h-36 overflow-auto rounded-[6px] border border-border bg-muted/40 p-2.5 font-mono text-[11px] text-foreground">
+                    <pre className="glass-inset max-h-36 overflow-auto rounded-xl p-2.5 font-mono text-[11px] text-foreground">
                       {JSON.stringify(lastDeltaOps, null, 2)}
                     </pre>
                   </div>
@@ -448,10 +452,17 @@ export function AguiWorkbench() {
                   />
                 ) : (
                   <ul className="max-h-96 space-y-2 overflow-y-auto">
-                    {eventLog.map((entry) => (
-                      <li
+                    {eventLog.map((entry, index) => (
+                      <motion.li
                         key={entry.id}
-                        className="rounded-[6px] border border-border bg-background px-3 py-2 text-xs"
+                        initial={{ opacity: 0, x: -8 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{
+                          duration: 0.22,
+                          delay: Math.min(index * 0.04, 0.25),
+                          ease: "easeOut",
+                        }}
+                        className="glass-inset rounded-xl px-3 py-2 text-xs"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-mono font-semibold text-foreground">
@@ -464,7 +475,7 @@ export function AguiWorkbench() {
                         <p className="mt-1 text-muted-foreground">
                           {entry.summary}
                         </p>
-                      </li>
+                      </motion.li>
                     ))}
                   </ul>
                 )}

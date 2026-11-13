@@ -73,3 +73,35 @@ This file records key technical, product, UX, and dependency decisions in Archit
 - **Alternatives Considered:** Installing Radix UI primitives or adding Framer Motion (`motion`) for simple CSS transitions.
 - **Reason for Selection:** Follows `pick-ui-library` guidance (use Base UI for unstyled primitives, CSS transitions for hover/fades, Recharts for general charts, Zustand for shared state, Sonner for toasts, cmdk for command menus, NumberFlow for KPI transitions) and keeps a single primitive family (`@base-ui/react`).
 - **Trade-offs:** `@ag-ui/client` / `HttpAgent` remains idle/unconfigured until `../backend/` exposes an AG-UI endpoint; no fake backend runs are simulated.
+
+---
+
+## ADR-007: Supersede "Editorial Grid Telemetry" with "Liquid Glass" Visual Direction
+
+- **Date:** 2026-11-13
+- **Status:** Accepted (supersedes ADR-004)
+- **Decision:** Retheme the frontend to a light **iOS-style Liquid Glass** direction at explicit user request: translucent frosted panels (`backdrop-blur` + saturate + specular top edge), soft drifting aurora color-mesh canvas, pill-shaped controls, iOS-blue tinted-glass primary actions, larger radii (8/12/20px), and **Geist Sans + Geist Mono** replacing Plus Jakarta Sans + JetBrains Mono.
+- **Context:** User found the flat "technical paper" look bland, disliked the font, and wanted animation libraries showcased. The prior design system banned glassmorphism, which blocked this direction.
+- **Alternatives Considered:** Keeping Editorial Grid Telemetry; full dark control-room theme.
+- **Reason for Selection:** Direct user direction ("light but iOS liquid glass, not AI slop"). Executed with restraint: max 2 fonts, one standout element per view, purposeful spring motion only.
+- **Trade-offs:** `motion@14` (Framer Motion successor) and `geist@1.9` added as dependencies; contrast on translucent surfaces requires the light token set to stay airy.
+
+## ADR-008: Adopt `motion` (Framer Motion) for Spring Animation Showcase
+
+- **Date:** 2026-11-13
+- **Status:** Accepted
+- **Decision:** Add `motion/react` and showcase it in real components: `GlassSegmented` (spring-sliding frosted thumb via `layoutId`), staggered dashboard panel entrances (`RiseIn`), animated dataset table rows and AG-UI event log, animated error banners and message bubbles.
+- **Context:** User asked for the animation libraries installed in the boilerplate to be visibly demonstrated, not just documented.
+- **Alternatives Considered:** CSS-only transitions (insufficient for shared-layout thumb animation); React Spring.
+- **Reason for Selection:** `layoutId` shared-layout animations are the core of the iOS segmented-control feel; `motion` is the industry-standard React solution.
+- **Trade-offs:** Client-component boundary required for any `motion` usage; `prefers-reduced-motion` handled globally in `globals.css` and per-component for the aurora blobs.
+
+## ADR-009: Geographic & Climate Graphics for the 6-City Domain
+
+- **Date:** 2026-11-13
+- **Status:** Accepted
+- **Decision:** Add `PakistanCityMap` (interactive stylized SVG map of Pakistan with 6 clickable city nodes, pulsing selection), `CityEnergyStrip` (per-city climate cards with zone icons and relative verified-demand bars), and `ZoneIcon` lookup, all driven by verified REWD-P audit baselines.
+- **Context:** User requested geographic/graphical references for the 6-city energy prediction domain "somewhere in UI where possible".
+- **Alternatives Considered:** Embedding raster images or a full GeoJSON survey map.
+- **Reason for Selection:** Zero new dependencies, themeable with existing tokens, interactive with AG-UI shared state; the outline is explicitly labeled stylized (not survey-accurate) so no invented geographic data is presented as authoritative.
+- **Trade-offs:** Simplified outline is decorative; fine-grained boundaries omitted by design.

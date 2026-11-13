@@ -51,14 +51,14 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[1px]" />
-        <Dialog.Popup className="fixed left-1/2 top-[18%] z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-[8px] border border-border bg-popover text-popover-foreground shadow-md outline-none">
+        <Dialog.Backdrop className="fixed inset-0 z-50 bg-slate-900/20 backdrop-blur-[3px]" />
+        <Dialog.Popup className="glass-pop fixed left-1/2 top-[18%] z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-2xl text-popover-foreground outline-none">
           <Dialog.Title className="sr-only">Command Menu</Dialog.Title>
           <Dialog.Description className="sr-only">
             Navigate pages, switch shared-state city scope, or toggle appearance.
           </Dialog.Description>
           <Command label="Command Menu" className="flex flex-col">
-            <div className="flex items-center gap-2 border-b border-border px-3.5 py-2.5">
+            <div className="flex items-center gap-2 border-b border-white/40 px-3.5 py-2.5 dark:border-white/[0.06]">
               <Search className="h-4 w-4 text-muted-foreground shrink-0" aria-hidden="true" />
               <Command.Input
                 autoFocus
@@ -161,7 +161,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                   }
                   label={
                     resolvedTheme === "dark"
-                      ? "Switch to Light Technical Paper Theme"
+                      ? "Switch to Light Glass Theme"
                       : "Switch to Dark Control Room Theme"
                   }
                 />

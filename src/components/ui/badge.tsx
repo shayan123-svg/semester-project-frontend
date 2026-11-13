@@ -3,19 +3,19 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex items-center gap-1.5 rounded-[4px] border px-2 py-0.5 text-[11px] font-medium leading-tight tracking-wide transition-colors",
+  "inline-flex items-center gap-1.5 rounded-full border border-white/55 px-2.5 py-0.5 text-[11px] font-medium leading-tight tracking-wide backdrop-blur-md transition-colors dark:border-white/[0.08]",
   {
     variants: {
       tone: {
-        neutral: "border-border bg-muted text-muted-foreground",
-        primary: "border-primary/25 bg-accent text-accent-foreground",
+        neutral: "bg-white/50 text-muted-foreground dark:bg-white/[0.06]",
+        primary: "bg-primary/10 text-accent-foreground",
         success:
-          "border-status-success/30 bg-status-success/10 text-status-success",
+          "border-status-success/25 bg-status-success/10 text-status-success",
         warning:
-          "border-status-warning/30 bg-status-warning/10 text-status-warning",
+          "border-status-warning/25 bg-status-warning/10 text-status-warning",
         danger:
-          "border-status-danger/30 bg-status-danger/10 text-status-danger",
-        info: "border-status-info/30 bg-status-info/10 text-status-info",
+          "border-status-danger/25 bg-status-danger/10 text-status-danger",
+        info: "border-status-info/25 bg-status-info/10 text-status-info",
       },
     },
     defaultVariants: {
@@ -30,7 +30,7 @@ export interface StatusBadgeProps
   dot?: boolean;
 }
 
-/** Semantic status pill for telemetry states, anomalies, and AG-UI connectivity. */
+/** Semantic glass status pill for telemetry states, anomalies, and AG-UI connectivity. */
 export function StatusBadge({
   className,
   tone,

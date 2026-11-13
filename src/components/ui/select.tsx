@@ -19,7 +19,7 @@ interface SimpleSelectProps {
   className?: string;
 }
 
-/** Accessible Base UI Select wrapper styled with Editorial Grid Telemetry tokens. */
+/** Accessible Base UI Select wrapper styled with liquid-glass tokens. */
 export function SimpleSelect({
   value,
   onValueChange,
@@ -41,8 +41,8 @@ export function SimpleSelect({
       <BaseSelect.Trigger
         aria-label={ariaLabel}
         className={cn(
-          "inline-flex h-9 min-w-[168px] items-center justify-between gap-2 rounded-[6px] border border-input bg-card px-3 text-[13px] font-medium text-foreground transition-colors cursor-pointer",
-          "hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "inline-flex h-9 min-w-[168px] items-center justify-between gap-2 rounded-full border border-white/55 bg-[var(--glass-weak)] px-3.5 text-[13px] font-medium text-foreground backdrop-blur-xl transition-colors cursor-pointer",
+          "hover:bg-[var(--glass-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           className
         )}
       >
@@ -53,13 +53,13 @@ export function SimpleSelect({
       </BaseSelect.Trigger>
       <BaseSelect.Portal>
         <BaseSelect.Positioner sideOffset={6} align="start" className="z-50">
-          <BaseSelect.Popup className="min-w-[180px] rounded-[8px] border border-border bg-popover p-1 text-popover-foreground shadow-md outline-none">
+          <BaseSelect.Popup className="glass-pop min-w-[180px] rounded-2xl p-1.5 text-popover-foreground outline-none">
             <BaseSelect.List className="max-h-64 overflow-y-auto">
               {options.map((opt) => (
                 <BaseSelect.Item
                   key={opt.value}
                   value={opt.value}
-                  className="flex cursor-pointer items-center justify-between gap-2 rounded-[4px] px-2.5 py-1.5 text-[13px] text-foreground outline-none data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground data-[selected]:font-medium"
+                  className="flex cursor-pointer items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-[13px] text-foreground outline-none transition-colors data-[highlighted]:bg-primary/10 data-[highlighted]:text-accent-foreground data-[selected]:font-medium"
                 >
                   <BaseSelect.ItemText>{opt.label}</BaseSelect.ItemText>
                   <BaseSelect.ItemIndicator>

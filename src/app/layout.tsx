@@ -17,7 +17,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${GeistSans.variable} ${GeistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-background text-foreground flex flex-col">
+      <body
+        suppressHydrationWarning
+        className="min-h-full bg-background text-foreground flex flex-col"
+      >
         <div className="aurora" aria-hidden="true">
           <span className="aurora-blob aurora-blob-1" aria-hidden="true" />
           <span className="aurora-blob aurora-blob-2" aria-hidden="true" />

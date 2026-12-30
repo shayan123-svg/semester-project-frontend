@@ -53,10 +53,13 @@ function getStatusBadgeProps(status: ReturnType<typeof useAguiStore.getState>["c
 export function AppShell({
   title,
   description,
+  header,
   children,
 }: {
   title: string;
   description?: string;
+  /** Optional custom page header that replaces the default title block (e.g. Overview hero). */
+  header?: React.ReactNode;
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
@@ -162,14 +165,20 @@ export function AppShell({
         {!collapsed ? (
           <div className="border-t border-white/40 p-3 text-[11px] text-muted-foreground dark:border-white/[0.06]">
             <div className="flex items-center justify-between">
-              <span>Shared State Rev</span>
-              <span className="font-mono font-medium text-foreground tabular-nums">
+              <span>Dataset v1.0.0</span>
+              <span
+                className="font-mono font-medium text-foreground tabular-nums"
+                title="Shared state revision"
+              >
                 r{stateRevision}
               </span>
             </div>
-            <div className="mt-1 flex items-center justify-between">
-              <span>Dataset Scope</span>
-              <span className="font-mono text-foreground truncate max-w-[110px]">
+            <div className="mt-1 flex items-center justify-between gap-2">
+              <span>Powered by REWD-P</span>
+              <span
+                className="font-mono text-foreground truncate max-w-[110px]"
+                title="Dataset scope"
+              >
                 {activeCityName}
               </span>
             </div>
@@ -215,7 +224,10 @@ export function AppShell({
               <span className="truncate text-[13px] font-semibold text-foreground">
                 {title}
               </span>
-              <span className="hidden sm:inline-block text-border">/</span>
+              <ChevronRight
+                className="hidden h-3.5 w-3.5 shrink-0 text-muted-foreground/70 sm:inline-block"
+                aria-hidden="true"
+              />
               <span className="hidden sm:inline-block font-mono text-[11px] text-muted-foreground">
                 {activeCityName}
               </span>
@@ -263,16 +275,18 @@ export function AppShell({
         </header>
 
         <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
-          <div className="mb-6 flex flex-col gap-1 pb-4">
-            <h1 className="text-[26px] font-semibold tracking-[-0.02em] text-foreground">
-              {title}
-            </h1>
-            {description ? (
-              <p className="max-w-3xl text-[13px] leading-relaxed text-muted-foreground">
-                {description}
-              </p>
-            ) : null}
-          </div>
+          {header ?? (
+            <div className="mb-6 flex flex-col gap-1 pb-4">
+              <h1 className="text-[26px] font-semibold tracking-[-0.02em] text-foreground">
+                {title}
+              </h1>
+              {description ? (
+                <p className="max-w-3xl text-[13px] leading-relaxed text-muted-foreground">
+                  {description}
+                </p>
+              ) : null}
+            </div>
+          )}
           {children}
         </main>
       </div>

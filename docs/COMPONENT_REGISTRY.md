@@ -28,8 +28,10 @@
 
 | Component | Path | Source Library | Usage Notes |
 |---|---|---|---|
-| `OverviewDashboard` | `src/components/features/overview-dashboard.tsx` | `recharts`, `@number-flow/react`, `sonner`, `motion/react`, `GlassSegmented` | 6-city meteorological bar chart, dynamic KPIs with staggered spring entrance, glass segmented city scope |
-| `PakistanCityMap`, `CityEnergyStrip`, `GeographySection`, `ZoneIcon` | `src/components/features/pakistan-map.tsx` | `motion/react`, `lucide-react`, `sonner` | Interactive stylized Pakistan map (6 city nodes, pulsing selection), per-city climate/demand cards with zone icons & relative-demand bars. Stylized outline is decorative, not survey-accurate |
+| `OverviewDashboard` | `src/components/features/overview-dashboard.tsx` | `recharts`, `@number-flow/react`, `sonner`, `motion/react`, `GlassSegmented` | 6-city meteorological bar chart with value labels, icon-badged KPIs, AG-UI context panel, glass segmented city scope |
+| `OverviewHero` | `src/components/features/overview-hero.tsx` | `lucide-react`, `HeroSkyline` | Overview hero banner with icon tile, title, subtitle, and faded Faisal Mosque skyline illustration |
+| `CityLandmarkScene`, `HeroSkyline`, `DecorativeSparkline` | `src/components/features/landmark-art.tsx` | Custom SVG | Lightweight inline-SVG city landmark scenes, hero skyline, and deterministic decorative sparklines (`aria-hidden`) |
+| `PakistanCityMap`, `CityEnergyStrip`, `GeographySection`, `ZoneIcon` | `src/components/features/pakistan-map.tsx` | `three`, `motion/react`, `lucide-react`, `sonner`, `GlassSegmented` | Interactive Three.js 3D extruded Pakistan map (`pakistan-3d-map.tsx`, `geoBoundaries` real polygon, `3D View / 2D View` toggle, drag tilt, projected pill markers), 3×2 Climate & Demand Profiles card with real Wikimedia city photos & sparklines |
 | `DatasetExplorer` | `src/components/features/dataset-explorer.tsx` | `vaul`, `sonner`, `motion/react`, `ZoneIcon` | Searchable REWD-P city & data-quality table (animated rows, zone icon badges) with glass Vaul detail drawer |
 | `AguiWorkbench` | `src/components/features/agui-workbench.tsx` | `@ag-ui/client`, `sonner`, `motion/react` | Real `HttpAgent` stream UI, HITL approval, glass message bubbles, animated event log |
 | `ProtocolSettings` | `src/components/features/protocol-settings.tsx` | `sonner` | Endpoint URL config, live HTTP `OPTIONS` probe, SDK readiness readout |

@@ -59,8 +59,8 @@ export const REWDP_CITY_BASELINES: CityBaseline[] = [
     windMeanKmh: 7.22,
     totalPrecipMm: 2415.0,
     maxSolarWm2: 1067.0,
-    meanUsageKw: null,
-    qualityNotes: "44 duplicate timestamp rows flagged in islamabad_House48.csv.",
+    meanUsageKw: 0.62,
+    qualityNotes: "44 duplicate timestamp rows flagged in islamabad_House48.csv; 2,606 dead-streak hours removed during cleaning.",
   },
   {
     id: "karachi",
@@ -98,7 +98,7 @@ export const REWDP_CITY_BASELINES: CityBaseline[] = [
     windMeanKmh: 4.84,
     totalPrecipMm: 1752.1,
     maxSolarWm2: 994.4,
-    meanUsageKw: 0.98,
+    meanUsageKw: 1.05,
     qualityNotes:
       "Split-meter duplicate pairs in lahore_House8.csv (722 valid groups); peak observed load 18.90 kW in lahore_House6.",
   },
@@ -118,7 +118,7 @@ export const REWDP_CITY_BASELINES: CityBaseline[] = [
     windMeanKmh: 6.19,
     totalPrecipMm: 644.4,
     maxSolarWm2: 1007.7,
-    meanUsageKw: 0.75,
+    meanUsageKw: 0.76,
     qualityNotes: "360 duplicate timestamp rows in multan_House17.csv; highest peak temperature (48.0°C).",
   },
   {
@@ -137,7 +137,7 @@ export const REWDP_CITY_BASELINES: CityBaseline[] = [
     windMeanKmh: 9.46,
     totalPrecipMm: 1177.6,
     maxSolarWm2: 1018.1,
-    meanUsageKw: 0.64,
+    meanUsageKw: 0.69,
     qualityNotes:
       "10 exact SHA-256 duplicate CSV files excluded during deduplication; 4 dew > temperature weather rows retained.",
   },
@@ -157,7 +157,7 @@ export const REWDP_CITY_BASELINES: CityBaseline[] = [
     windMeanKmh: 3.62,
     totalPrecipMm: 2341.4,
     maxSolarWm2: 1034.1,
-    meanUsageKw: 0.36,
+    meanUsageKw: 0.50,
     qualityNotes:
       "9 households (no House60 in official archive); 60-record hourly timestamp clusters in House53/House58.",
   },
@@ -169,6 +169,9 @@ export const REWDP_DATASET_SUMMARY = {
   totalWeatherRows: 74736,
   cleanedEnergyRows: 30021087,
   rawEnergyRows: 30707062,
+  rawHourlyRows: 482515,
+  cleanedHourlyRows: 456224,
+  nsampleRows: 118000,
   coverageStart: "2023-07-01",
   coverageEnd: "2024-11-30",
   weatherVariablesCount: 10,

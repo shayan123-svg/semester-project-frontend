@@ -1,0 +1,2460 @@
+{
+  "audit": {
+    "raw_hourly_rows": 482515,
+    "cleaned_hourly_rows": 456224,
+    "removed_dead_streak_rows": 26291,
+    "removed_dead_streak_pct": 5.45,
+    "dead_streak_threshold_kw": 0.005,
+    "dead_streak_min_hours": 24,
+    "dead_rows_removed_by_city": {
+      "islamabad": 2606,
+      "karachi": 84,
+      "lahore": 1071,
+      "multan": 613,
+      "peshawar": 4561,
+      "skardu": 17356
+    },
+    "weather_pressure_glitches_repaired": 10,
+    "weather_dew_gt_temp_repaired": 39,
+    "metadata_audit": {
+      "houses": 59,
+      "initial_total_nulls": 35,
+      "house13_people_fixed": 1,
+      "remaining_nulls_in_selected_cols": 0
+    },
+    "raw_target_mean_kw": 0.7358,
+    "clean_target_mean_kw": 0.7782,
+    "clean_target_median_kw": 0.4744,
+    "clean_target_std_kw": 0.8918,
+    "lag_coverage_pct": {
+      "usage_lag_1h": 99.45,
+      "usage_lag_24h": 98.8,
+      "usage_lag_168h": 96.43
+    },
+    "nsample_rows": 118000,
+    "nsample_train_rows": 94400,
+    "nsample_test_rows": 23600
+  },
+  "citySummary": [
+    {
+      "city": "islamabad",
+      "clean_rows": 75684,
+      "mean_usage_kw": 0.6207,
+      "median_usage_kw": 0.3542,
+      "mean_temp_c": 21.6925,
+      "mean_humidity_pct": 61.4181,
+      "mean_pressure_hpa": 1010.0249,
+      "mean_wind_kmh": 7.3455,
+      "mean_solar_wm2": 206.1273
+    },
+    {
+      "city": "karachi",
+      "clean_rows": 86562,
+      "mean_usage_kw": 0.9648,
+      "median_usage_kw": 0.6336,
+      "mean_temp_c": 27.1978,
+      "mean_humidity_pct": 57.8144,
+      "mean_pressure_hpa": 1008.9199,
+      "mean_wind_kmh": 13.6339,
+      "mean_solar_wm2": 230.575
+    },
+    {
+      "city": "lahore",
+      "clean_rows": 73454,
+      "mean_usage_kw": 1.0484,
+      "median_usage_kw": 0.6926,
+      "mean_temp_c": 24.91,
+      "mean_humidity_pct": 63.5099,
+      "mean_pressure_hpa": 1008.5571,
+      "mean_wind_kmh": 4.5623,
+      "mean_solar_wm2": 212.1526
+    },
+    {
+      "city": "multan",
+      "clean_rows": 85606,
+      "mean_usage_kw": 0.7606,
+      "median_usage_kw": 0.4762,
+      "mean_temp_c": 26.1336,
+      "mean_humidity_pct": 60.4423,
+      "mean_pressure_hpa": 1007.9658,
+      "mean_wind_kmh": 5.6399,
+      "mean_solar_wm2": 226.7495
+    },
+    {
+      "city": "peshawar",
+      "clean_rows": 79149,
+      "mean_usage_kw": 0.6862,
+      "median_usage_kw": 0.4167,
+      "mean_temp_c": 22.5931,
+      "mean_humidity_pct": 56.7926,
+      "mean_pressure_hpa": 1010.7794,
+      "mean_wind_kmh": 9.005,
+      "mean_solar_wm2": 205.6595
+    },
+    {
+      "city": "skardu",
+      "clean_rows": 55769,
+      "mean_usage_kw": 0.5043,
+      "median_usage_kw": 0.083,
+      "mean_temp_c": 16.5312,
+      "mean_humidity_pct": 59.782,
+      "mean_pressure_hpa": 1012.7623,
+      "mean_wind_kmh": 3.7051,
+      "mean_solar_wm2": 213.9737
+    }
+  ],
+  "modelComparison": [
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track A (Weather+Context)",
+      "Model": "Mean Baseline (DummyRegressor)",
+      "Family": "Baseline",
+      "Train_Time_s": 0.01,
+      "Train_MAE": 0.6053800726985149,
+      "Train_RMSE": 0.8777807910408704,
+      "Train_R2": 0.0,
+      "Train_MedAE": 0.482203766808854,
+      "Train_Peak_MAE": 0.5856687556830075,
+      "Test_MAE": 0.608459564274026,
+      "Test_RMSE": 0.8795452215873774,
+      "Test_R2": -1.562249857034459e-06,
+      "Test_MedAE": 0.48219904457552065,
+      "Test_Peak_MAE": 0.5873398319129216
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track A (Weather+Context)",
+      "Model": "Linear Regression (Weather+Time Only)",
+      "Family": "Linear Baseline",
+      "Train_Time_s": 0.15,
+      "Train_MAE": 0.5489358117369246,
+      "Train_RMSE": 0.8223553994166064,
+      "Train_R2": 0.12229827663251291,
+      "Train_MedAE": 0.38827375949650966,
+      "Train_Peak_MAE": 0.5576815897811205,
+      "Test_MAE": 0.5494812416080785,
+      "Test_RMSE": 0.8225618109253122,
+      "Test_R2": 0.12537594683046904,
+      "Test_MedAE": 0.38788163552812704,
+      "Test_Peak_MAE": 0.5583691732230993
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track A (Weather+Context)",
+      "Model": "Linear Regression (Cleaned + Context)",
+      "Family": "Linear Baseline",
+      "Train_Time_s": 2.22,
+      "Train_MAE": 0.44225826750170344,
+      "Train_RMSE": 0.6816600061892659,
+      "Train_R2": 0.3969358903686069,
+      "Train_MedAE": 0.27695769371258205,
+      "Train_Peak_MAE": 0.45163301194831057,
+      "Test_MAE": 0.4440393066080904,
+      "Test_RMSE": 0.6811673014238325,
+      "Test_R2": 0.40022008885654636,
+      "Test_MedAE": 0.27729268686852926,
+      "Test_Peak_MAE": 0.4520204424861296
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track A (Weather+Context)",
+      "Model": "Ridge Regression (alpha=10)",
+      "Family": "Linear Baseline",
+      "Train_Time_s": 0.99,
+      "Train_MAE": 0.4422846797435928,
+      "Train_RMSE": 0.6817115017884235,
+      "Train_R2": 0.396844770689015,
+      "Train_MedAE": 0.2771172751093238,
+      "Train_Peak_MAE": 0.4517380937099614,
+      "Test_MAE": 0.4441010558655603,
+      "Test_RMSE": 0.6811978953977628,
+      "Test_R2": 0.40016621057141566,
+      "Test_MedAE": 0.2778134261057232,
+      "Test_Peak_MAE": 0.4519724425217671
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track A (Weather+Context)",
+      "Model": "Extra Trees Regressor (100 trees)",
+      "Family": "Bagging Tree",
+      "Train_Time_s": 66.57,
+      "Train_MAE": 0.17234500374580636,
+      "Train_RMSE": 0.29892210474758685,
+      "Train_R2": 0.8840304645115227,
+      "Train_MedAE": 0.08523700229478984,
+      "Train_Peak_MAE": 0.187987028144429,
+      "Test_MAE": 0.29701765727845497,
+      "Test_RMSE": 0.5072001316226463,
+      "Test_R2": 0.6674606476523152,
+      "Test_MedAE": 0.1444643305937114,
+      "Test_Peak_MAE": 0.32549488870232723
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track A (Weather+Context)",
+      "Model": "HistGradientBoosting (n=658)",
+      "Family": "GBDT",
+      "Train_Time_s": 17.2,
+      "Train_MAE": 0.2598405193453374,
+      "Train_RMSE": 0.4148411761933082,
+      "Train_R2": 0.7766471140049731,
+      "Train_MedAE": 0.14815776409500622,
+      "Train_Peak_MAE": 0.2762735301439753,
+      "Test_MAE": 0.31787414976959416,
+      "Test_RMSE": 0.5287671348192934,
+      "Test_R2": 0.6385791195756609,
+      "Test_MedAE": 0.16712351864116903,
+      "Test_Peak_MAE": 0.34282881206070204
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track A (Weather+Context)",
+      "Model": "LightGBM (RMSE/L2, n=1143)",
+      "Family": "GBDT",
+      "Train_Time_s": 29.86,
+      "Train_MAE": 0.21546438995327932,
+      "Train_RMSE": 0.3351592796675921,
+      "Train_R2": 0.8542091220465924,
+      "Train_MedAE": 0.12796152646889158,
+      "Train_Peak_MAE": 0.22677374442676812,
+      "Test_MAE": 0.31021996956780445,
+      "Test_RMSE": 0.5195333838582376,
+      "Test_R2": 0.6510917405507711,
+      "Test_MedAE": 0.16141702721445667,
+      "Test_Peak_MAE": 0.3377443746946169
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track A (Weather+Context)",
+      "Model": "LightGBM (MAE/L1, n=1798)",
+      "Family": "GBDT (MAE Loss)",
+      "Train_Time_s": 54.4,
+      "Train_MAE": 0.24097383728260505,
+      "Train_RMSE": 0.49477173990818374,
+      "Train_R2": 0.6822850679872501,
+      "Train_MedAE": 0.07104123517477039,
+      "Train_Peak_MAE": 0.2600890444817261,
+      "Test_MAE": 0.29574524895505105,
+      "Test_RMSE": 0.5474122944333542,
+      "Test_R2": 0.6126412009493603,
+      "Test_MedAE": 0.11765737351984845,
+      "Test_Peak_MAE": 0.32241229100074564
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track A (Weather+Context)",
+      "Model": "XGBoost (hist, n=835)",
+      "Family": "GBDT",
+      "Train_Time_s": 22.7,
+      "Train_MAE": 0.24609535069215818,
+      "Train_RMSE": 0.38696141217898367,
+      "Train_R2": 0.8056595637965318,
+      "Train_MedAE": 0.14375817722602235,
+      "Train_Peak_MAE": 0.2612796313893239,
+      "Test_MAE": 0.31634063022503944,
+      "Test_RMSE": 0.5241915089581781,
+      "Test_R2": 0.6448070844068425,
+      "Test_MedAE": 0.1698211925605367,
+      "Test_Peak_MAE": 0.3426615049567186
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track A (Weather+Context)",
+      "Model": "Stacked Ensemble (NNLS)",
+      "Family": "Meta-Ensemble",
+      "Train_Time_s": 0.0,
+      "Train_MAE": "",
+      "Train_RMSE": "",
+      "Train_R2": "",
+      "Train_MedAE": "",
+      "Train_Peak_MAE": "",
+      "Test_MAE": 0.2979212178762438,
+      "Test_RMSE": 0.5063557608397677,
+      "Test_R2": 0.6685669280868896,
+      "Test_MedAE": 0.14735598366658303,
+      "Test_Peak_MAE": 0.32614581641721646
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track B (+Demand Lags)",
+      "Model": "Mean Baseline (DummyRegressor)",
+      "Family": "Baseline",
+      "Train_Time_s": 0.01,
+      "Train_MAE": 0.6053800726985149,
+      "Train_RMSE": 0.8777807910408704,
+      "Train_R2": 0.0,
+      "Train_MedAE": 0.482203766808854,
+      "Train_Peak_MAE": 0.5856687556830075,
+      "Test_MAE": 0.608459564274026,
+      "Test_RMSE": 0.8795452215873774,
+      "Test_R2": -1.562249857034459e-06,
+      "Test_MedAE": 0.48219904457552065,
+      "Test_Peak_MAE": 0.5873398319129216
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track B (+Demand Lags)",
+      "Model": "Linear Regression (Cleaned + Context)",
+      "Family": "Linear Baseline",
+      "Train_Time_s": 2.5,
+      "Train_MAE": 0.2489601734120748,
+      "Train_RMSE": 0.4408223877369809,
+      "Train_R2": 0.7477941593802195,
+      "Train_MedAE": 0.1127016709121198,
+      "Train_Peak_MAE": 0.277246185834484,
+      "Test_MAE": 0.2518318120775136,
+      "Test_RMSE": 0.44969136750099364,
+      "Test_R2": 0.7385952752848237,
+      "Test_MedAE": 0.11272513159016495,
+      "Test_Peak_MAE": 0.2791626627688268
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track B (+Demand Lags)",
+      "Model": "Ridge Regression (alpha=10)",
+      "Family": "Linear Baseline",
+      "Train_Time_s": 1.08,
+      "Train_MAE": 0.2489430195826806,
+      "Train_RMSE": 0.44082901741518943,
+      "Train_R2": 0.7477865733038978,
+      "Train_MedAE": 0.11273538979213427,
+      "Train_Peak_MAE": 0.2772343659568261,
+      "Test_MAE": 0.25182205030818844,
+      "Test_RMSE": 0.44970402442143054,
+      "Test_R2": 0.7385805601908594,
+      "Test_MedAE": 0.11292996609485088,
+      "Test_Peak_MAE": 0.2791224455430749
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track B (+Demand Lags)",
+      "Model": "Extra Trees Regressor (100 trees)",
+      "Family": "Bagging Tree",
+      "Train_Time_s": 88.41,
+      "Train_MAE": 0.11550483272699374,
+      "Train_RMSE": 0.21380302309862384,
+      "Train_R2": 0.9406725696754155,
+      "Train_MedAE": 0.05598777262154536,
+      "Train_Peak_MAE": 0.13014165095802047,
+      "Test_MAE": 0.23362575213412692,
+      "Test_RMSE": 0.4205751446986319,
+      "Test_R2": 0.7713498253203095,
+      "Test_MedAE": 0.10490339462186751,
+      "Test_Peak_MAE": 0.2648430855262333
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track B (+Demand Lags)",
+      "Model": "HistGradientBoosting (n=229)",
+      "Family": "GBDT",
+      "Train_Time_s": 8.25,
+      "Train_MAE": 0.20561721237299502,
+      "Train_RMSE": 0.3500142211758274,
+      "Train_R2": 0.8409992272500066,
+      "Train_MedAE": 0.10112734313158982,
+      "Train_Peak_MAE": 0.22934421688567985,
+      "Test_MAE": 0.2350640981085789,
+      "Test_RMSE": 0.42193458240361525,
+      "Test_R2": 0.7698692907029832,
+      "Test_MedAE": 0.1061291359783132,
+      "Test_Peak_MAE": 0.2634847611705748
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track B (+Demand Lags)",
+      "Model": "LightGBM (RMSE/L2, n=347)",
+      "Family": "GBDT",
+      "Train_Time_s": 12.58,
+      "Train_MAE": 0.18892238222135738,
+      "Train_RMSE": 0.31260302795602235,
+      "Train_R2": 0.8731722711733987,
+      "Train_MedAE": 0.09770010074772928,
+      "Train_Peak_MAE": 0.20948515871292367,
+      "Test_MAE": 0.2334225770578325,
+      "Test_RMSE": 0.41860426379620985,
+      "Test_R2": 0.773487785103331,
+      "Test_MedAE": 0.10523969750784185,
+      "Test_Peak_MAE": 0.26148908852347047
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track B (+Demand Lags)",
+      "Model": "LightGBM (MAE/L1, n=748)",
+      "Family": "GBDT (MAE Loss)",
+      "Train_Time_s": 30.53,
+      "Train_MAE": 0.18353968542241691,
+      "Train_RMSE": 0.37961886699551317,
+      "Train_R2": 0.8129647640382045,
+      "Train_MedAE": 0.058918844521690675,
+      "Train_Peak_MAE": 0.20747581497417478,
+      "Test_MAE": 0.22057608884164537,
+      "Test_RMSE": 0.42873802673523026,
+      "Test_R2": 0.7623880157517173,
+      "Test_MedAE": 0.08133127266805351,
+      "Test_Peak_MAE": 0.24785289424243953
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track B (+Demand Lags)",
+      "Model": "XGBoost (hist, n=251)",
+      "Family": "GBDT",
+      "Train_Time_s": 12.4,
+      "Train_MAE": 0.19889708469711342,
+      "Train_RMSE": 0.33372524503557144,
+      "Train_R2": 0.8554540340159039,
+      "Train_MedAE": 0.09960621438429879,
+      "Train_Peak_MAE": 0.22250207824184734,
+      "Test_MAE": 0.23509239073199897,
+      "Test_RMSE": 0.4222736769169113,
+      "Test_R2": 0.769499245574724,
+      "Test_MedAE": 0.10540384642351985,
+      "Test_Peak_MAE": 0.2640222564741452
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track B (+Demand Lags)",
+      "Model": "Stacked Ensemble (NNLS)",
+      "Family": "Meta-Ensemble",
+      "Train_Time_s": 0.0,
+      "Train_MAE": "",
+      "Train_RMSE": "",
+      "Train_R2": "",
+      "Train_MedAE": "",
+      "Train_Peak_MAE": "",
+      "Test_MAE": 0.22888328385092968,
+      "Test_RMSE": 0.41636684046534983,
+      "Test_R2": 0.775902711730154,
+      "Test_MedAE": 0.10019586432765729,
+      "Test_Peak_MAE": 0.25758501213999674
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track A (Weather+Context)",
+      "Model": "Mean Baseline (DummyRegressor)",
+      "Family": "Baseline",
+      "Train_Time_s": 0.01,
+      "Train_MAE": 0.620289310344129,
+      "Train_RMSE": 0.904439102415101,
+      "Train_R2": 0.0,
+      "Train_MedAE": 0.49137328585297757,
+      "Train_Peak_MAE": 0.5957083650544353,
+      "Test_MAE": 0.5827344283475168,
+      "Test_RMSE": 0.84059271160959,
+      "Test_R2": -0.015502213435596879,
+      "Test_MedAE": 0.4227096189529776,
+      "Test_Peak_MAE": 0.5639069444446176
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track A (Weather+Context)",
+      "Model": "Linear Regression (Weather+Time Only)",
+      "Family": "Linear Baseline",
+      "Train_Time_s": 0.6,
+      "Train_MAE": 0.5572313913466224,
+      "Train_RMSE": 0.8456438986541555,
+      "Train_R2": 0.12578877437718716,
+      "Train_MedAE": 0.3842209042702697,
+      "Train_Peak_MAE": 0.5643849905336381,
+      "Test_MAE": 0.6025838506207328,
+      "Test_RMSE": 0.8053656146648496,
+      "Test_R2": 0.0678285429454778,
+      "Test_MedAE": 0.4943171901753163,
+      "Test_Peak_MAE": 0.6110818863421227
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track A (Weather+Context)",
+      "Model": "Linear Regression (Cleaned + Context)",
+      "Family": "Linear Baseline",
+      "Train_Time_s": 8.43,
+      "Train_MAE": 0.45263310762784936,
+      "Train_RMSE": 0.7041581982443854,
+      "Train_R2": 0.3938476135808324,
+      "Train_MedAE": 0.28151852803427757,
+      "Train_Peak_MAE": 0.4633241169528279,
+      "Test_MAE": 0.49060051902875745,
+      "Test_RMSE": 0.6915764611698562,
+      "Test_R2": 0.3126308443742084,
+      "Test_MedAE": 0.34215345648036843,
+      "Test_Peak_MAE": 0.5192422889420273
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track A (Weather+Context)",
+      "Model": "Ridge Regression (alpha=10)",
+      "Family": "Linear Baseline",
+      "Train_Time_s": 3.47,
+      "Train_MAE": 0.452651559780292,
+      "Train_RMSE": 0.7041630367226,
+      "Train_R2": 0.3938392834493365,
+      "Train_MedAE": 0.2817040109157696,
+      "Train_Peak_MAE": 0.46336326247578996,
+      "Test_MAE": 0.49075028670221316,
+      "Test_RMSE": 0.6916331188605642,
+      "Test_R2": 0.3125182137498571,
+      "Test_MedAE": 0.34227561242987337,
+      "Test_Peak_MAE": 0.5194577361912869
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track A (Weather+Context)",
+      "Model": "HistGradientBoosting (n=700)",
+      "Family": "GBDT",
+      "Train_Time_s": 55.51,
+      "Train_MAE": 0.27902446290994876,
+      "Train_RMSE": 0.4588555996798661,
+      "Train_R2": 0.7426089678632473,
+      "Train_MedAE": 0.1473048055186026,
+      "Train_Peak_MAE": 0.301910088803749,
+      "Test_MAE": 0.4079002180374449,
+      "Test_RMSE": 0.613232905004596,
+      "Test_R2": 0.45954376098811656,
+      "Test_MedAE": 0.25651177645110246,
+      "Test_Peak_MAE": 0.4316667393788231
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track A (Weather+Context)",
+      "Model": "LightGBM (RMSE/L2, n=69)",
+      "Family": "GBDT",
+      "Train_Time_s": 7.68,
+      "Train_MAE": 0.34409312948845244,
+      "Train_RMSE": 0.5556742581953774,
+      "Train_R2": 0.622530473640611,
+      "Train_MedAE": 0.19310252162379568,
+      "Train_Peak_MAE": 0.3628471555196173,
+      "Test_MAE": 0.427304408220855,
+      "Test_RMSE": 0.6284980263822983,
+      "Test_R2": 0.43230186092093703,
+      "Test_MedAE": 0.2754038553157494,
+      "Test_Peak_MAE": 0.4465394972481521
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track A (Weather+Context)",
+      "Model": "LightGBM (MAE/L1, n=420)",
+      "Family": "GBDT (MAE Loss)",
+      "Train_Time_s": 39.6,
+      "Train_MAE": 0.2848290761223248,
+      "Train_RMSE": 0.549715990536425,
+      "Train_R2": 0.6305819769780843,
+      "Train_MedAE": 0.10265101123516379,
+      "Train_Peak_MAE": 0.31016934872478125,
+      "Test_MAE": 0.39144958844920075,
+      "Test_RMSE": 0.6242739641930543,
+      "Test_R2": 0.43990708426383107,
+      "Test_MedAE": 0.22130799854436572,
+      "Test_Peak_MAE": 0.41159378200157953
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track A (Weather+Context)",
+      "Model": "XGBoost (hist, n=72)",
+      "Family": "GBDT",
+      "Train_Time_s": 8.68,
+      "Train_MAE": 0.34006320178349925,
+      "Train_RMSE": 0.5475205297860894,
+      "Train_R2": 0.633526854729249,
+      "Train_MedAE": 0.19500123175371298,
+      "Train_Peak_MAE": 0.36101880197609804,
+      "Test_MAE": 0.41870388294449407,
+      "Test_RMSE": 0.6216953250384951,
+      "Test_R2": 0.44452459107601827,
+      "Test_MedAE": 0.26900347274780256,
+      "Test_Peak_MAE": 0.43805672681191893
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track A (Weather+Context)",
+      "Model": "Stacked Ensemble (NNLS)",
+      "Family": "Meta-Ensemble",
+      "Train_Time_s": 0.0,
+      "Train_MAE": "",
+      "Train_RMSE": "",
+      "Train_R2": "",
+      "Train_MedAE": "",
+      "Train_Peak_MAE": "",
+      "Test_MAE": 0.40567724148209316,
+      "Test_RMSE": 0.6093518958288525,
+      "Test_R2": 0.4663629589146664,
+      "Test_MedAE": 0.25481489888920417,
+      "Test_Peak_MAE": 0.4278212839763005
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track B (+Demand Lags)",
+      "Model": "Mean Baseline (DummyRegressor)",
+      "Family": "Baseline",
+      "Train_Time_s": 0.01,
+      "Train_MAE": 0.620289310344129,
+      "Train_RMSE": 0.904439102415101,
+      "Train_R2": 0.0,
+      "Train_MedAE": 0.49137328585297757,
+      "Train_Peak_MAE": 0.5957083650544353,
+      "Test_MAE": 0.5827344283475168,
+      "Test_RMSE": 0.84059271160959,
+      "Test_R2": -0.015502213435596879,
+      "Test_MedAE": 0.4227096189529776,
+      "Test_Peak_MAE": 0.5639069444446176
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track B (+Demand Lags)",
+      "Model": "Linear Regression (Cleaned + Context)",
+      "Family": "Linear Baseline",
+      "Train_Time_s": 9.28,
+      "Train_MAE": 0.24800681306485614,
+      "Train_RMSE": 0.448021463168253,
+      "Train_R2": 0.7546201032007324,
+      "Train_MedAE": 0.10761044145413845,
+      "Train_Peak_MAE": 0.2747480550079819,
+      "Test_MAE": 0.2713442585768179,
+      "Test_RMSE": 0.4625830822781492,
+      "Test_R2": 0.6924688407885486,
+      "Test_MedAE": 0.13365313793690328,
+      "Test_Peak_MAE": 0.3027628551178979
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track B (+Demand Lags)",
+      "Model": "Ridge Regression (alpha=10)",
+      "Family": "Linear Baseline",
+      "Train_Time_s": 3.99,
+      "Train_MAE": 0.24799214201889908,
+      "Train_RMSE": 0.4480222304686251,
+      "Train_R2": 0.754619262704181,
+      "Train_MedAE": 0.1075810329433905,
+      "Train_Peak_MAE": 0.2747396606308038,
+      "Test_MAE": 0.2713622279519663,
+      "Test_RMSE": 0.46258493080886215,
+      "Test_R2": 0.692466382929839,
+      "Test_MedAE": 0.13373731813931267,
+      "Test_Peak_MAE": 0.30278499763958167
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track B (+Demand Lags)",
+      "Model": "HistGradientBoosting (n=470)",
+      "Family": "GBDT",
+      "Train_Time_s": 48.62,
+      "Train_MAE": 0.21087935452406656,
+      "Train_RMSE": 0.3676225494549204,
+      "Train_R2": 0.8347864647104002,
+      "Train_MedAE": 0.09946835677075416,
+      "Train_Peak_MAE": 0.2361211781499878,
+      "Test_MAE": 0.2555703689197763,
+      "Test_RMSE": 0.4312984651714055,
+      "Test_R2": 0.7326590669664067,
+      "Test_MedAE": 0.1310638388018166,
+      "Test_Peak_MAE": 0.28474048773467897
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track B (+Demand Lags)",
+      "Model": "LightGBM (RMSE/L2, n=306)",
+      "Family": "GBDT",
+      "Train_Time_s": 26.97,
+      "Train_MAE": 0.21427127377201655,
+      "Train_RMSE": 0.3750201578988614,
+      "Train_R2": 0.8280704351282919,
+      "Train_MedAE": 0.09990165202190227,
+      "Train_Peak_MAE": 0.24054752002856844,
+      "Test_MAE": 0.2560780429800293,
+      "Test_RMSE": 0.43149469977351046,
+      "Test_R2": 0.7324157390601826,
+      "Test_MedAE": 0.13071589539988837,
+      "Test_Peak_MAE": 0.2857903469470679
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track B (+Demand Lags)",
+      "Model": "LightGBM (MAE/L1, n=1182)",
+      "Family": "GBDT (MAE Loss)",
+      "Train_Time_s": 116.87,
+      "Train_MAE": 0.19659685376635233,
+      "Train_RMSE": 0.40193072701917965,
+      "Train_R2": 0.8025106153316239,
+      "Train_MedAE": 0.065248309189533,
+      "Train_Peak_MAE": 0.22333514356528467,
+      "Test_MAE": 0.24012359280655682,
+      "Test_RMSE": 0.43733879636850503,
+      "Test_R2": 0.7251184159612794,
+      "Test_MedAE": 0.10260977039000674,
+      "Test_Peak_MAE": 0.26739906311300493
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track B (+Demand Lags)",
+      "Model": "XGBoost (hist, n=303)",
+      "Family": "GBDT",
+      "Train_Time_s": 33.68,
+      "Train_MAE": 0.21222202856213745,
+      "Train_RMSE": 0.37028055336869276,
+      "Train_R2": 0.8323887567122702,
+      "Train_MedAE": 0.09906404785259199,
+      "Train_Peak_MAE": 0.23880828829134362,
+      "Test_MAE": 0.2567580897956448,
+      "Test_RMSE": 0.43308485410620523,
+      "Test_R2": 0.7304398895126367,
+      "Test_MedAE": 0.13051593880576196,
+      "Test_Peak_MAE": 0.2871531169539928
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track B (+Demand Lags)",
+      "Model": "Stacked Ensemble (NNLS)",
+      "Family": "Meta-Ensemble",
+      "Train_Time_s": 0.0,
+      "Train_MAE": "",
+      "Train_RMSE": "",
+      "Train_R2": "",
+      "Train_MedAE": "",
+      "Train_Peak_MAE": "",
+      "Test_MAE": 0.24827885437819788,
+      "Test_RMSE": 0.42919338801540846,
+      "Test_R2": 0.7352623681476222,
+      "Test_MedAE": 0.12037258001459983,
+      "Test_Peak_MAE": 0.27698845772921177
+    }
+  ],
+  "cvSummary": [
+    {
+      "track": "Track A (Weather+Context)",
+      "model": "LightGBM_L2",
+      "maeMean": 0.3102,
+      "maeStd": 0.0024,
+      "rmseMean": 0.5197,
+      "rmseStd": 0.0051,
+      "r2Mean": 0.6494,
+      "r2Std": 0.0048,
+      "medaeMean": 0.1608
+    },
+    {
+      "track": "Track A (Weather+Context)",
+      "model": "LinearRegression",
+      "maeMean": 0.4428,
+      "maeStd": 0.0045,
+      "rmseMean": 0.6823,
+      "rmseStd": 0.0114,
+      "r2Mean": 0.3956,
+      "r2Std": 0.0062,
+      "medaeMean": 0.2771
+    },
+    {
+      "track": "Track B (+Demand Lags)",
+      "model": "LightGBM_L2",
+      "maeMean": 0.2322,
+      "maeStd": 0.0029,
+      "rmseMean": 0.4159,
+      "rmseStd": 0.0048,
+      "r2Mean": 0.7754,
+      "r2Std": 0.0036,
+      "medaeMean": 0.1051
+    },
+    {
+      "track": "Track B (+Demand Lags)",
+      "model": "LinearRegression",
+      "maeMean": 0.2494,
+      "maeStd": 0.0028,
+      "rmseMean": 0.4415,
+      "rmseStd": 0.0043,
+      "r2Mean": 0.7469,
+      "r2Std": 0.0048,
+      "medaeMean": 0.113
+    }
+  ],
+  "cityMetrics": [
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "islamabad",
+      "Model": "Linear Regression (Cleaned)",
+      "Test_Rows": 4000,
+      "MAE": 0.3819,
+      "RMSE": 0.5901,
+      "R2": 0.3401,
+      "MedAE": 0.2315,
+      "Peak_MAE": 0.3736
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "islamabad",
+      "Model": "LightGBM (L1/MAE)",
+      "Test_Rows": 4000,
+      "MAE": 0.2412,
+      "RMSE": 0.4609,
+      "R2": 0.5974,
+      "MedAE": 0.0888,
+      "Peak_MAE": 0.2467
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "islamabad",
+      "Model": "Stacked Ensemble (NNLS)",
+      "Test_Rows": 4000,
+      "MAE": 0.2414,
+      "RMSE": 0.4324,
+      "R2": 0.6456,
+      "MedAE": 0.1108,
+      "Peak_MAE": 0.2542
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "karachi",
+      "Model": "Linear Regression (Cleaned)",
+      "Test_Rows": 4000,
+      "MAE": 0.4667,
+      "RMSE": 0.6836,
+      "R2": 0.4283,
+      "MedAE": 0.3155,
+      "Peak_MAE": 0.4412
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "karachi",
+      "Model": "LightGBM (L1/MAE)",
+      "Test_Rows": 4000,
+      "MAE": 0.2978,
+      "RMSE": 0.5017,
+      "R2": 0.6921,
+      "MedAE": 0.1396,
+      "Peak_MAE": 0.3038
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "karachi",
+      "Model": "Stacked Ensemble (NNLS)",
+      "Test_Rows": 4000,
+      "MAE": 0.2923,
+      "RMSE": 0.4754,
+      "R2": 0.7236,
+      "MedAE": 0.1517,
+      "Peak_MAE": 0.2958
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "lahore",
+      "Model": "Linear Regression (Cleaned)",
+      "Test_Rows": 4000,
+      "MAE": 0.5693,
+      "RMSE": 0.8485,
+      "R2": 0.312,
+      "MedAE": 0.3716,
+      "Peak_MAE": 0.6127
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "lahore",
+      "Model": "LightGBM (L1/MAE)",
+      "Test_Rows": 4000,
+      "MAE": 0.3692,
+      "RMSE": 0.6354,
+      "R2": 0.6141,
+      "MedAE": 0.1657,
+      "Peak_MAE": 0.4203
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "lahore",
+      "Model": "Stacked Ensemble (NNLS)",
+      "Test_Rows": 4000,
+      "MAE": 0.3609,
+      "RMSE": 0.5835,
+      "R2": 0.6746,
+      "MedAE": 0.1921,
+      "Peak_MAE": 0.4115
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "multan",
+      "Model": "Linear Regression (Cleaned)",
+      "Test_Rows": 4000,
+      "MAE": 0.4174,
+      "RMSE": 0.6463,
+      "R2": 0.3601,
+      "MedAE": 0.2691,
+      "Peak_MAE": 0.455
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "multan",
+      "Model": "LightGBM (L1/MAE)",
+      "Test_Rows": 4000,
+      "MAE": 0.2975,
+      "RMSE": 0.5551,
+      "R2": 0.5279,
+      "MedAE": 0.1265,
+      "Peak_MAE": 0.3342
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "multan",
+      "Model": "Stacked Ensemble (NNLS)",
+      "Test_Rows": 4000,
+      "MAE": 0.2966,
+      "RMSE": 0.5038,
+      "R2": 0.6111,
+      "MedAE": 0.1502,
+      "Peak_MAE": 0.335
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "peshawar",
+      "Model": "Linear Regression (Cleaned)",
+      "Test_Rows": 4000,
+      "MAE": 0.4033,
+      "RMSE": 0.6327,
+      "R2": 0.4485,
+      "MedAE": 0.239,
+      "Peak_MAE": 0.411
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "peshawar",
+      "Model": "LightGBM (L1/MAE)",
+      "Test_Rows": 4000,
+      "MAE": 0.2611,
+      "RMSE": 0.5016,
+      "R2": 0.6533,
+      "MedAE": 0.1078,
+      "Peak_MAE": 0.2978
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "peshawar",
+      "Model": "Stacked Ensemble (NNLS)",
+      "Test_Rows": 4000,
+      "MAE": 0.2566,
+      "RMSE": 0.4601,
+      "R2": 0.7083,
+      "MedAE": 0.1216,
+      "Peak_MAE": 0.2922
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "skardu",
+      "Model": "Linear Regression (Cleaned)",
+      "Test_Rows": 3600,
+      "MAE": 0.4235,
+      "RMSE": 0.6533,
+      "R2": 0.3355,
+      "MedAE": 0.2628,
+      "Peak_MAE": 0.4212
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "skardu",
+      "Model": "LightGBM (L1/MAE)",
+      "Test_Rows": 3600,
+      "MAE": 0.309,
+      "RMSE": 0.6149,
+      "R2": 0.4111,
+      "MedAE": 0.0814,
+      "Peak_MAE": 0.3359
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "skardu",
+      "Model": "Stacked Ensemble (NNLS)",
+      "Test_Rows": 3600,
+      "MAE": 0.3443,
+      "RMSE": 0.5712,
+      "R2": 0.4918,
+      "MedAE": 0.1857,
+      "Peak_MAE": 0.3743
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "islamabad",
+      "Model": "Linear Regression (Cleaned)",
+      "Test_Rows": 4000,
+      "MAE": 0.2104,
+      "RMSE": 0.3849,
+      "R2": 0.7192,
+      "MedAE": 0.0893,
+      "Peak_MAE": 0.2213
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "islamabad",
+      "Model": "LightGBM (L1/MAE)",
+      "Test_Rows": 4000,
+      "MAE": 0.1872,
+      "RMSE": 0.3765,
+      "R2": 0.7313,
+      "MedAE": 0.0624,
+      "Peak_MAE": 0.1978
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "islamabad",
+      "Model": "Stacked Ensemble (NNLS)",
+      "Test_Rows": 4000,
+      "MAE": 0.1941,
+      "RMSE": 0.3681,
+      "R2": 0.7432,
+      "MedAE": 0.0774,
+      "Peak_MAE": 0.2069
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "karachi",
+      "Model": "Linear Regression (Cleaned)",
+      "Test_Rows": 4000,
+      "MAE": 0.2526,
+      "RMSE": 0.4373,
+      "R2": 0.7661,
+      "MedAE": 0.1163,
+      "Peak_MAE": 0.2586
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "karachi",
+      "Model": "LightGBM (L1/MAE)",
+      "Test_Rows": 4000,
+      "MAE": 0.2375,
+      "RMSE": 0.431,
+      "R2": 0.7728,
+      "MedAE": 0.0992,
+      "Peak_MAE": 0.2408
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "karachi",
+      "Model": "Stacked Ensemble (NNLS)",
+      "Test_Rows": 4000,
+      "MAE": 0.2422,
+      "RMSE": 0.4223,
+      "R2": 0.7818,
+      "MedAE": 0.1119,
+      "Peak_MAE": 0.2494
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "lahore",
+      "Model": "Linear Regression (Cleaned)",
+      "Test_Rows": 4000,
+      "MAE": 0.2977,
+      "RMSE": 0.4936,
+      "R2": 0.7671,
+      "MedAE": 0.154,
+      "Peak_MAE": 0.358
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "lahore",
+      "Model": "LightGBM (L1/MAE)",
+      "Test_Rows": 4000,
+      "MAE": 0.2621,
+      "RMSE": 0.4744,
+      "R2": 0.785,
+      "MedAE": 0.1078,
+      "Peak_MAE": 0.3217
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "lahore",
+      "Model": "Stacked Ensemble (NNLS)",
+      "Test_Rows": 4000,
+      "MAE": 0.2658,
+      "RMSE": 0.4603,
+      "R2": 0.7975,
+      "MedAE": 0.125,
+      "Peak_MAE": 0.3227
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "multan",
+      "Model": "Linear Regression (Cleaned)",
+      "Test_Rows": 4000,
+      "MAE": 0.2374,
+      "RMSE": 0.4103,
+      "R2": 0.7422,
+      "MedAE": 0.1107,
+      "Peak_MAE": 0.274
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "multan",
+      "Model": "LightGBM (L1/MAE)",
+      "Test_Rows": 4000,
+      "MAE": 0.2182,
+      "RMSE": 0.4052,
+      "R2": 0.7485,
+      "MedAE": 0.0901,
+      "Peak_MAE": 0.2515
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "multan",
+      "Model": "Stacked Ensemble (NNLS)",
+      "Test_Rows": 4000,
+      "MAE": 0.226,
+      "RMSE": 0.3932,
+      "R2": 0.7632,
+      "MedAE": 0.1061,
+      "Peak_MAE": 0.2623
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "peshawar",
+      "Model": "Linear Regression (Cleaned)",
+      "Test_Rows": 4000,
+      "MAE": 0.2336,
+      "RMSE": 0.4547,
+      "R2": 0.7151,
+      "MedAE": 0.1002,
+      "Peak_MAE": 0.2648
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "peshawar",
+      "Model": "LightGBM (L1/MAE)",
+      "Test_Rows": 4000,
+      "MAE": 0.1899,
+      "RMSE": 0.3751,
+      "R2": 0.8061,
+      "MedAE": 0.0783,
+      "Peak_MAE": 0.2276
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "peshawar",
+      "Model": "Stacked Ensemble (NNLS)",
+      "Test_Rows": 4000,
+      "MAE": 0.1954,
+      "RMSE": 0.3643,
+      "R2": 0.8172,
+      "MedAE": 0.0901,
+      "Peak_MAE": 0.2333
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "skardu",
+      "Model": "Linear Regression (Cleaned)",
+      "Test_Rows": 3600,
+      "MAE": 0.2822,
+      "RMSE": 0.5111,
+      "R2": 0.5932,
+      "MedAE": 0.1246,
+      "Peak_MAE": 0.3019
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "skardu",
+      "Model": "LightGBM (L1/MAE)",
+      "Test_Rows": 3600,
+      "MAE": 0.2295,
+      "RMSE": 0.5023,
+      "R2": 0.6071,
+      "MedAE": 0.0439,
+      "Peak_MAE": 0.2503
+    },
+    {
+      "Split": "N-Sample (118k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "skardu",
+      "Model": "Stacked Ensemble (NNLS)",
+      "Test_Rows": 3600,
+      "MAE": 0.2521,
+      "RMSE": 0.4829,
+      "R2": 0.6369,
+      "MedAE": 0.0971,
+      "Peak_MAE": 0.2743
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "islamabad",
+      "Model": "Linear Regression (Cleaned)",
+      "Test_Rows": 15141,
+      "MAE": 0.4363,
+      "RMSE": 0.6276,
+      "R2": 0.1983,
+      "MedAE": 0.2791,
+      "Peak_MAE": 0.4603
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "islamabad",
+      "Model": "LightGBM (L1/MAE)",
+      "Test_Rows": 15141,
+      "MAE": 0.2877,
+      "RMSE": 0.5002,
+      "R2": 0.4907,
+      "MedAE": 0.1354,
+      "Peak_MAE": 0.2954
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "islamabad",
+      "Model": "Stacked Ensemble (NNLS)",
+      "Test_Rows": 15141,
+      "MAE": 0.3122,
+      "RMSE": 0.5102,
+      "R2": 0.4701,
+      "MedAE": 0.1675,
+      "Peak_MAE": 0.317
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "karachi",
+      "Model": "Linear Regression (Cleaned)",
+      "Test_Rows": 17316,
+      "MAE": 0.5909,
+      "RMSE": 0.7927,
+      "R2": 0.2512,
+      "MedAE": 0.4451,
+      "Peak_MAE": 0.5483
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "karachi",
+      "Model": "LightGBM (L1/MAE)",
+      "Test_Rows": 17316,
+      "MAE": 0.4764,
+      "RMSE": 0.6806,
+      "R2": 0.448,
+      "MedAE": 0.3048,
+      "Peak_MAE": 0.4304
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "karachi",
+      "Model": "Stacked Ensemble (NNLS)",
+      "Test_Rows": 17316,
+      "MAE": 0.4855,
+      "RMSE": 0.6724,
+      "R2": 0.4611,
+      "MedAE": 0.3409,
+      "Peak_MAE": 0.4534
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "lahore",
+      "Model": "Linear Regression (Cleaned)",
+      "Test_Rows": 14693,
+      "MAE": 0.5701,
+      "RMSE": 0.7855,
+      "R2": 0.2445,
+      "MedAE": 0.4152,
+      "Peak_MAE": 0.6402
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "lahore",
+      "Model": "LightGBM (L1/MAE)",
+      "Test_Rows": 14693,
+      "MAE": 0.4957,
+      "RMSE": 0.7529,
+      "R2": 0.3059,
+      "MedAE": 0.3273,
+      "Peak_MAE": 0.5738
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "lahore",
+      "Model": "Stacked Ensemble (NNLS)",
+      "Test_Rows": 14693,
+      "MAE": 0.4994,
+      "RMSE": 0.7319,
+      "R2": 0.3441,
+      "MedAE": 0.3557,
+      "Peak_MAE": 0.5703
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "multan",
+      "Model": "Linear Regression (Cleaned)",
+      "Test_Rows": 17124,
+      "MAE": 0.4282,
+      "RMSE": 0.5743,
+      "R2": 0.2749,
+      "MedAE": 0.3257,
+      "Peak_MAE": 0.5
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "multan",
+      "Model": "LightGBM (L1/MAE)",
+      "Test_Rows": 17124,
+      "MAE": 0.3604,
+      "RMSE": 0.5357,
+      "R2": 0.3691,
+      "MedAE": 0.2386,
+      "Peak_MAE": 0.4202
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "multan",
+      "Model": "Stacked Ensemble (NNLS)",
+      "Test_Rows": 17124,
+      "MAE": 0.359,
+      "RMSE": 0.523,
+      "R2": 0.3986,
+      "MedAE": 0.2422,
+      "Peak_MAE": 0.4165
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "peshawar",
+      "Model": "Linear Regression (Cleaned)",
+      "Test_Rows": 15835,
+      "MAE": 0.4326,
+      "RMSE": 0.6332,
+      "R2": 0.3263,
+      "MedAE": 0.2834,
+      "Peak_MAE": 0.4653
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "peshawar",
+      "Model": "LightGBM (L1/MAE)",
+      "Test_Rows": 15835,
+      "MAE": 0.3466,
+      "RMSE": 0.5452,
+      "R2": 0.5006,
+      "MedAE": 0.2025,
+      "Peak_MAE": 0.3814
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "peshawar",
+      "Model": "Stacked Ensemble (NNLS)",
+      "Test_Rows": 15835,
+      "MAE": 0.3588,
+      "RMSE": 0.5472,
+      "R2": 0.4968,
+      "MedAE": 0.2242,
+      "Peak_MAE": 0.3913
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "skardu",
+      "Model": "Linear Regression (Cleaned)",
+      "Test_Rows": 11156,
+      "MAE": 0.482,
+      "RMSE": 0.7176,
+      "R2": 0.1659,
+      "MedAE": 0.3241,
+      "Peak_MAE": 0.5022
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "skardu",
+      "Model": "LightGBM (L1/MAE)",
+      "Test_Rows": 11156,
+      "MAE": 0.3745,
+      "RMSE": 0.7216,
+      "R2": 0.1566,
+      "MedAE": 0.1082,
+      "Peak_MAE": 0.3582
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track A (Weather+Context)",
+      "City": "skardu",
+      "Model": "Stacked Ensemble (NNLS)",
+      "Test_Rows": 11156,
+      "MAE": 0.4235,
+      "RMSE": 0.6573,
+      "R2": 0.3003,
+      "MedAE": 0.2493,
+      "Peak_MAE": 0.4213
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "islamabad",
+      "Model": "Linear Regression (Cleaned)",
+      "Test_Rows": 15141,
+      "MAE": 0.2149,
+      "RMSE": 0.4058,
+      "R2": 0.6649,
+      "MedAE": 0.0853,
+      "Peak_MAE": 0.2365
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "islamabad",
+      "Model": "LightGBM (L1/MAE)",
+      "Test_Rows": 15141,
+      "MAE": 0.1957,
+      "RMSE": 0.398,
+      "R2": 0.6775,
+      "MedAE": 0.0644,
+      "Peak_MAE": 0.2124
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "islamabad",
+      "Model": "Stacked Ensemble (NNLS)",
+      "Test_Rows": 15141,
+      "MAE": 0.2022,
+      "RMSE": 0.3921,
+      "R2": 0.6871,
+      "MedAE": 0.0787,
+      "Peak_MAE": 0.2213
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "karachi",
+      "Model": "Linear Regression (Cleaned)",
+      "Test_Rows": 17316,
+      "MAE": 0.3247,
+      "RMSE": 0.4994,
+      "R2": 0.7027,
+      "MedAE": 0.1889,
+      "Peak_MAE": 0.3106
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "karachi",
+      "Model": "LightGBM (L1/MAE)",
+      "Test_Rows": 17316,
+      "MAE": 0.3058,
+      "RMSE": 0.4872,
+      "R2": 0.7171,
+      "MedAE": 0.1644,
+      "Peak_MAE": 0.2903
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "karachi",
+      "Model": "Stacked Ensemble (NNLS)",
+      "Test_Rows": 17316,
+      "MAE": 0.3098,
+      "RMSE": 0.4769,
+      "R2": 0.7289,
+      "MedAE": 0.18,
+      "Peak_MAE": 0.298
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "lahore",
+      "Model": "Linear Regression (Cleaned)",
+      "Test_Rows": 14693,
+      "MAE": 0.2922,
+      "RMSE": 0.4759,
+      "R2": 0.7226,
+      "MedAE": 0.1622,
+      "Peak_MAE": 0.3565
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "lahore",
+      "Model": "LightGBM (L1/MAE)",
+      "Test_Rows": 14693,
+      "MAE": 0.2575,
+      "RMSE": 0.462,
+      "R2": 0.7387,
+      "MedAE": 0.12,
+      "Peak_MAE": 0.3207
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "lahore",
+      "Model": "Stacked Ensemble (NNLS)",
+      "Test_Rows": 14693,
+      "MAE": 0.2644,
+      "RMSE": 0.455,
+      "R2": 0.7466,
+      "MedAE": 0.1349,
+      "Peak_MAE": 0.3251
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "multan",
+      "Model": "Linear Regression (Cleaned)",
+      "Test_Rows": 17124,
+      "MAE": 0.2558,
+      "RMSE": 0.4067,
+      "R2": 0.6363,
+      "MedAE": 0.1384,
+      "Peak_MAE": 0.3128
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "multan",
+      "Model": "LightGBM (L1/MAE)",
+      "Test_Rows": 17124,
+      "MAE": 0.2375,
+      "RMSE": 0.4032,
+      "R2": 0.6427,
+      "MedAE": 0.1139,
+      "Peak_MAE": 0.2879
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "multan",
+      "Model": "Stacked Ensemble (NNLS)",
+      "Test_Rows": 17124,
+      "MAE": 0.242,
+      "RMSE": 0.3954,
+      "R2": 0.6564,
+      "MedAE": 0.1274,
+      "Peak_MAE": 0.2934
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "peshawar",
+      "Model": "Linear Regression (Cleaned)",
+      "Test_Rows": 15835,
+      "MAE": 0.2454,
+      "RMSE": 0.4538,
+      "R2": 0.654,
+      "MedAE": 0.1175,
+      "Peak_MAE": 0.2932
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "peshawar",
+      "Model": "LightGBM (L1/MAE)",
+      "Test_Rows": 15835,
+      "MAE": 0.1971,
+      "RMSE": 0.358,
+      "R2": 0.7846,
+      "MedAE": 0.0921,
+      "Peak_MAE": 0.2371
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "peshawar",
+      "Model": "Stacked Ensemble (NNLS)",
+      "Test_Rows": 15835,
+      "MAE": 0.2065,
+      "RMSE": 0.355,
+      "R2": 0.7883,
+      "MedAE": 0.1087,
+      "Peak_MAE": 0.2446
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "skardu",
+      "Model": "Linear Regression (Cleaned)",
+      "Test_Rows": 11156,
+      "MAE": 0.2985,
+      "RMSE": 0.5435,
+      "R2": 0.5216,
+      "MedAE": 0.1181,
+      "Peak_MAE": 0.3082
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "skardu",
+      "Model": "LightGBM (L1/MAE)",
+      "Test_Rows": 11156,
+      "MAE": 0.2408,
+      "RMSE": 0.5183,
+      "R2": 0.5648,
+      "MedAE": 0.0493,
+      "Peak_MAE": 0.2486
+    },
+    {
+      "Split": "Chronological (456k)",
+      "Track": "Track B (+Demand Lags)",
+      "City": "skardu",
+      "Model": "Stacked Ensemble (NNLS)",
+      "Test_Rows": 11156,
+      "MAE": 0.263,
+      "RMSE": 0.5039,
+      "R2": 0.5888,
+      "MedAE": 0.0964,
+      "Peak_MAE": 0.2777
+    }
+  ],
+  "featureImportance": [
+    {
+      "Feature": "house_id",
+      "LGBM_Split_Share": 0.08729,
+      "XGB_Gain_Share": 0.03377,
+      "Mean_Share": 0.06053,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "ac_x_cdh",
+      "LGBM_Split_Share": 0.03505,
+      "XGB_Gain_Share": 0.07873,
+      "Mean_Share": 0.05689,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "temp_roll_mean_24h",
+      "LGBM_Split_Share": 0.06185,
+      "XGB_Gain_Share": 0.03564,
+      "Mean_Share": 0.04875,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "cooling_capacity_index",
+      "LGBM_Split_Share": 0.00678,
+      "XGB_Gain_Share": 0.08726,
+      "Mean_Share": 0.04702,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "hum_roll_mean_24h",
+      "LGBM_Split_Share": 0.06139,
+      "XGB_Gain_Share": 0.00659,
+      "Mean_Share": 0.03399,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "Wapda Connection type",
+      "LGBM_Split_Share": 0.0019,
+      "XGB_Gain_Share": 0.06548,
+      "Mean_Share": 0.03369,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "Property Area (Marla)",
+      "LGBM_Split_Share": 0.01791,
+      "XGB_Gain_Share": 0.04529,
+      "Mean_Share": 0.0316,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "pressure",
+      "LGBM_Split_Share": 0.04856,
+      "XGB_Gain_Share": 0.01296,
+      "Mean_Share": 0.03076,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "solar_radiation",
+      "LGBM_Split_Share": 0.04059,
+      "XGB_Gain_Share": 0.01838,
+      "Mean_Share": 0.02949,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "Air Conditioners",
+      "LGBM_Split_Share": 0.00428,
+      "XGB_Gain_Share": 0.04902,
+      "Mean_Share": 0.02665,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "Geysers",
+      "LGBM_Split_Share": 0.00495,
+      "XGB_Gain_Share": 0.04502,
+      "Mean_Share": 0.02498,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "temp_diff_24h",
+      "LGBM_Split_Share": 0.04343,
+      "XGB_Gain_Share": 0.00487,
+      "Mean_Share": 0.02415,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "apparent_temp",
+      "LGBM_Split_Share": 0.0418,
+      "XGB_Gain_Share": 0.00538,
+      "Mean_Share": 0.02359,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "temp_roll_mean_3h",
+      "LGBM_Split_Share": 0.03701,
+      "XGB_Gain_Share": 0.00911,
+      "Mean_Share": 0.02306,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "No. of people (Temp+Perm)",
+      "LGBM_Split_Share": 0.01156,
+      "XGB_Gain_Share": 0.03405,
+      "Mean_Share": 0.0228,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "hour_cos",
+      "LGBM_Split_Share": 0.02618,
+      "XGB_Gain_Share": 0.01882,
+      "Mean_Share": 0.0225,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "temp_diff_1h",
+      "LGBM_Split_Share": 0.03913,
+      "XGB_Gain_Share": 0.00563,
+      "Mean_Share": 0.02238,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "humidity",
+      "LGBM_Split_Share": 0.03852,
+      "XGB_Gain_Share": 0.00575,
+      "Mean_Share": 0.02214,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "temp_x_humidity",
+      "LGBM_Split_Share": 0.03599,
+      "XGB_Gain_Share": 0.00768,
+      "Mean_Share": 0.02184,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "hour_sin",
+      "LGBM_Split_Share": 0.03135,
+      "XGB_Gain_Share": 0.01158,
+      "Mean_Share": 0.02146,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "dew",
+      "LGBM_Split_Share": 0.03496,
+      "XGB_Gain_Share": 0.00721,
+      "Mean_Share": 0.02108,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "wind_direction_sin",
+      "LGBM_Split_Share": 0.03622,
+      "XGB_Gain_Share": 0.00547,
+      "Mean_Share": 0.02085,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "wind_direction_cos",
+      "LGBM_Split_Share": 0.03377,
+      "XGB_Gain_Share": 0.00511,
+      "Mean_Share": 0.01944,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "wind_speed",
+      "LGBM_Split_Share": 0.03114,
+      "XGB_Gain_Share": 0.00496,
+      "Mean_Share": 0.01805,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "month_sin",
+      "LGBM_Split_Share": 0.0199,
+      "XGB_Gain_Share": 0.01427,
+      "Mean_Share": 0.01708,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "people_per_room",
+      "LGBM_Split_Share": 0.00704,
+      "XGB_Gain_Share": 0.02553,
+      "Mean_Share": 0.01629,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "temperature",
+      "LGBM_Split_Share": 0.02507,
+      "XGB_Gain_Share": 0.00719,
+      "Mean_Share": 0.01613,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "month_cos",
+      "LGBM_Split_Share": 0.01468,
+      "XGB_Gain_Share": 0.0168,
+      "Mean_Share": 0.01574,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "Water Pumps",
+      "LGBM_Split_Share": 0.00125,
+      "XGB_Gain_Share": 0.02728,
+      "Mean_Share": 0.01427,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "uv_index",
+      "LGBM_Split_Share": 0.0012,
+      "XGB_Gain_Share": 0.02726,
+      "Mean_Share": 0.01423,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "No. of rooms",
+      "LGBM_Split_Share": 0.00715,
+      "XGB_Gain_Share": 0.02053,
+      "Mean_Share": 0.01384,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "weekday_sin",
+      "LGBM_Split_Share": 0.02232,
+      "XGB_Gain_Share": 0.00527,
+      "Mean_Share": 0.0138,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "ac_per_room",
+      "LGBM_Split_Share": 0.00731,
+      "XGB_Gain_Share": 0.01998,
+      "Mean_Share": 0.01365,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "No of Floors",
+      "LGBM_Split_Share": 0.00233,
+      "XGB_Gain_Share": 0.02347,
+      "Mean_Share": 0.0129,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "room_area_sqft",
+      "LGBM_Split_Share": 0.00759,
+      "XGB_Gain_Share": 0.01772,
+      "Mean_Share": 0.01265,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "Covered Area",
+      "LGBM_Split_Share": 0.00829,
+      "XGB_Gain_Share": 0.01346,
+      "Mean_Share": 0.01087,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "heating_capacity_index",
+      "LGBM_Split_Share": 0.00517,
+      "XGB_Gain_Share": 0.01463,
+      "Mean_Share": 0.0099,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "weekday_cos",
+      "LGBM_Split_Share": 0.01465,
+      "XGB_Gain_Share": 0.00507,
+      "Mean_Share": 0.00986,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "solar_energy",
+      "LGBM_Split_Share": 0.00635,
+      "XGB_Gain_Share": 0.01316,
+      "Mean_Share": 0.00976,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "Celling Fans",
+      "LGBM_Split_Share": 0.00577,
+      "XGB_Gain_Share": 0.01334,
+      "Mean_Share": 0.00956,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "heater_x_hdh",
+      "LGBM_Split_Share": 0.00649,
+      "XGB_Gain_Share": 0.01185,
+      "Mean_Share": 0.00917,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "UPS ",
+      "LGBM_Split_Share": 0.00145,
+      "XGB_Gain_Share": 0.01583,
+      "Mean_Share": 0.00864,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "is_peak_hour",
+      "LGBM_Split_Share": 0.0015,
+      "XGB_Gain_Share": 0.01396,
+      "Mean_Share": 0.00773,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "city",
+      "LGBM_Split_Share": 0.00166,
+      "XGB_Gain_Share": 0.01284,
+      "Mean_Share": 0.00725,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "Electric heaters",
+      "LGBM_Split_Share": 0.00253,
+      "XGB_Gain_Share": 0.01059,
+      "Mean_Share": 0.00656,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "temp_sq",
+      "LGBM_Split_Share": 0.00573,
+      "XGB_Gain_Share": 0.00603,
+      "Mean_Share": 0.00588,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "Air Coolers",
+      "LGBM_Split_Share": 0.00101,
+      "XGB_Gain_Share": 0.01071,
+      "Mean_Share": 0.00586,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "cooling_degree_hours",
+      "LGBM_Split_Share": 0.00309,
+      "XGB_Gain_Share": 0.00811,
+      "Mean_Share": 0.0056,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "heating_degree_hours",
+      "LGBM_Split_Share": 0.00317,
+      "XGB_Gain_Share": 0.00779,
+      "Mean_Share": 0.00548,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "Refrigerators",
+      "LGBM_Split_Share": 0.00093,
+      "XGB_Gain_Share": 0.00976,
+      "Mean_Share": 0.00534,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "other_devices_count",
+      "LGBM_Split_Share": 0.00089,
+      "XGB_Gain_Share": 0.00977,
+      "Mean_Share": 0.00533,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "precipitation",
+      "LGBM_Split_Share": 0.00313,
+      "XGB_Gain_Share": 0.00414,
+      "Mean_Share": 0.00364,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "is_weekend",
+      "LGBM_Split_Share": 0.00061,
+      "XGB_Gain_Share": 0.00502,
+      "Mean_Share": 0.00281,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "Owner/Rented",
+      "LGBM_Split_Share": 0.0001,
+      "XGB_Gain_Share": 0.00488,
+      "Mean_Share": 0.00249,
+      "Track": "Track A (Weather+Context)"
+    },
+    {
+      "Feature": "usage_lag_1h",
+      "LGBM_Split_Share": 0.06384,
+      "XGB_Gain_Share": 0.46373,
+      "Mean_Share": 0.26378,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "usage_lag_24h",
+      "LGBM_Split_Share": 0.05333,
+      "XGB_Gain_Share": 0.04999,
+      "Mean_Share": 0.05166,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "house_id",
+      "LGBM_Split_Share": 0.06833,
+      "XGB_Gain_Share": 0.03215,
+      "Mean_Share": 0.05024,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "usage_roll_mean_24h",
+      "LGBM_Split_Share": 0.03774,
+      "XGB_Gain_Share": 0.05529,
+      "Mean_Share": 0.04652,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "usage_lag_48h",
+      "LGBM_Split_Share": 0.05632,
+      "XGB_Gain_Share": 0.01913,
+      "Mean_Share": 0.03772,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "usage_diff_1h_24h",
+      "LGBM_Split_Share": 0.05416,
+      "XGB_Gain_Share": 0.01034,
+      "Mean_Share": 0.03225,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "usage_lag_168h",
+      "LGBM_Split_Share": 0.05231,
+      "XGB_Gain_Share": 0.01023,
+      "Mean_Share": 0.03127,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "usage_lag_2h",
+      "LGBM_Split_Share": 0.05207,
+      "XGB_Gain_Share": 0.00906,
+      "Mean_Share": 0.03056,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "usage_lag_3h",
+      "LGBM_Split_Share": 0.04119,
+      "XGB_Gain_Share": 0.00547,
+      "Mean_Share": 0.02333,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "usage_roll_std_24h",
+      "LGBM_Split_Share": 0.0386,
+      "XGB_Gain_Share": 0.00678,
+      "Mean_Share": 0.02269,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "usage_roll_mean_168h",
+      "LGBM_Split_Share": 0.03232,
+      "XGB_Gain_Share": 0.01149,
+      "Mean_Share": 0.0219,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "solar_radiation",
+      "LGBM_Split_Share": 0.02739,
+      "XGB_Gain_Share": 0.00646,
+      "Mean_Share": 0.01693,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "hour_sin",
+      "LGBM_Split_Share": 0.02224,
+      "XGB_Gain_Share": 0.00738,
+      "Mean_Share": 0.01481,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "temp_diff_1h",
+      "LGBM_Split_Share": 0.02468,
+      "XGB_Gain_Share": 0.00493,
+      "Mean_Share": 0.0148,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "temp_diff_24h",
+      "LGBM_Split_Share": 0.02369,
+      "XGB_Gain_Share": 0.00528,
+      "Mean_Share": 0.01449,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "humidity",
+      "LGBM_Split_Share": 0.02308,
+      "XGB_Gain_Share": 0.00519,
+      "Mean_Share": 0.01413,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "hum_roll_mean_24h",
+      "LGBM_Split_Share": 0.02274,
+      "XGB_Gain_Share": 0.00488,
+      "Mean_Share": 0.01381,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "apparent_temp",
+      "LGBM_Split_Share": 0.02166,
+      "XGB_Gain_Share": 0.00573,
+      "Mean_Share": 0.01369,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "temp_roll_mean_24h",
+      "LGBM_Split_Share": 0.02083,
+      "XGB_Gain_Share": 0.00527,
+      "Mean_Share": 0.01305,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "temp_roll_mean_3h",
+      "LGBM_Split_Share": 0.02018,
+      "XGB_Gain_Share": 0.00545,
+      "Mean_Share": 0.01282,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "wind_direction_sin",
+      "LGBM_Split_Share": 0.02033,
+      "XGB_Gain_Share": 0.00469,
+      "Mean_Share": 0.01251,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "wind_direction_cos",
+      "LGBM_Split_Share": 0.01963,
+      "XGB_Gain_Share": 0.0052,
+      "Mean_Share": 0.01241,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "pressure",
+      "LGBM_Split_Share": 0.0199,
+      "XGB_Gain_Share": 0.00486,
+      "Mean_Share": 0.01238,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "hour_cos",
+      "LGBM_Split_Share": 0.01704,
+      "XGB_Gain_Share": 0.00699,
+      "Mean_Share": 0.01202,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "wind_speed",
+      "LGBM_Split_Share": 0.01765,
+      "XGB_Gain_Share": 0.0051,
+      "Mean_Share": 0.01138,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "dew",
+      "LGBM_Split_Share": 0.01676,
+      "XGB_Gain_Share": 0.00515,
+      "Mean_Share": 0.01096,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "temp_x_humidity",
+      "LGBM_Split_Share": 0.01624,
+      "XGB_Gain_Share": 0.00553,
+      "Mean_Share": 0.01088,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "ac_x_cdh",
+      "LGBM_Split_Share": 0.01522,
+      "XGB_Gain_Share": 0.00559,
+      "Mean_Share": 0.01041,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "temperature",
+      "LGBM_Split_Share": 0.01288,
+      "XGB_Gain_Share": 0.00561,
+      "Mean_Share": 0.00925,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "weekday_sin",
+      "LGBM_Split_Share": 0.01125,
+      "XGB_Gain_Share": 0.00481,
+      "Mean_Share": 0.00803,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "room_area_sqft",
+      "LGBM_Split_Share": 0.00456,
+      "XGB_Gain_Share": 0.00888,
+      "Mean_Share": 0.00672,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "month_sin",
+      "LGBM_Split_Share": 0.0073,
+      "XGB_Gain_Share": 0.00603,
+      "Mean_Share": 0.00667,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "No. of rooms",
+      "LGBM_Split_Share": 0.0029,
+      "XGB_Gain_Share": 0.00971,
+      "Mean_Share": 0.0063,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "solar_energy",
+      "LGBM_Split_Share": 0.00367,
+      "XGB_Gain_Share": 0.00875,
+      "Mean_Share": 0.00621,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "Electric heaters",
+      "LGBM_Split_Share": 0.00157,
+      "XGB_Gain_Share": 0.01022,
+      "Mean_Share": 0.00589,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "No. of people (Temp+Perm)",
+      "LGBM_Split_Share": 0.00314,
+      "XGB_Gain_Share": 0.00852,
+      "Mean_Share": 0.00583,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "weekday_cos",
+      "LGBM_Split_Share": 0.00675,
+      "XGB_Gain_Share": 0.00427,
+      "Mean_Share": 0.00551,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "ac_per_room",
+      "LGBM_Split_Share": 0.00342,
+      "XGB_Gain_Share": 0.00758,
+      "Mean_Share": 0.0055,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "Geysers",
+      "LGBM_Split_Share": 0.00191,
+      "XGB_Gain_Share": 0.00867,
+      "Mean_Share": 0.00529,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "people_per_room",
+      "LGBM_Split_Share": 0.0037,
+      "XGB_Gain_Share": 0.00666,
+      "Mean_Share": 0.00518,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "Property Area (Marla)",
+      "LGBM_Split_Share": 0.0049,
+      "XGB_Gain_Share": 0.0054,
+      "Mean_Share": 0.00515,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "Covered Area",
+      "LGBM_Split_Share": 0.00305,
+      "XGB_Gain_Share": 0.00688,
+      "Mean_Share": 0.00496,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "month_cos",
+      "LGBM_Split_Share": 0.00471,
+      "XGB_Gain_Share": 0.00471,
+      "Mean_Share": 0.00471,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "heater_x_hdh",
+      "LGBM_Split_Share": 0.00265,
+      "XGB_Gain_Share": 0.00662,
+      "Mean_Share": 0.00464,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "heating_capacity_index",
+      "LGBM_Split_Share": 0.0029,
+      "XGB_Gain_Share": 0.00613,
+      "Mean_Share": 0.00451,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "cooling_capacity_index",
+      "LGBM_Split_Share": 0.00231,
+      "XGB_Gain_Share": 0.00656,
+      "Mean_Share": 0.00443,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "Wapda Connection type",
+      "LGBM_Split_Share": 0.00077,
+      "XGB_Gain_Share": 0.00778,
+      "Mean_Share": 0.00427,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "Air Coolers",
+      "LGBM_Split_Share": 0.00037,
+      "XGB_Gain_Share": 0.00816,
+      "Mean_Share": 0.00426,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "cooling_degree_hours",
+      "LGBM_Split_Share": 0.00219,
+      "XGB_Gain_Share": 0.00627,
+      "Mean_Share": 0.00423,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "other_devices_count",
+      "LGBM_Split_Share": 0.00025,
+      "XGB_Gain_Share": 0.00812,
+      "Mean_Share": 0.00418,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "temp_sq",
+      "LGBM_Split_Share": 0.00265,
+      "XGB_Gain_Share": 0.00555,
+      "Mean_Share": 0.0041,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "heating_degree_hours",
+      "LGBM_Split_Share": 0.0008,
+      "XGB_Gain_Share": 0.00738,
+      "Mean_Share": 0.00409,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "Celling Fans",
+      "LGBM_Split_Share": 0.00259,
+      "XGB_Gain_Share": 0.00555,
+      "Mean_Share": 0.00407,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "Air Conditioners",
+      "LGBM_Split_Share": 0.00111,
+      "XGB_Gain_Share": 0.00666,
+      "Mean_Share": 0.00389,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "precipitation",
+      "LGBM_Split_Share": 0.00142,
+      "XGB_Gain_Share": 0.00559,
+      "Mean_Share": 0.00351,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "city",
+      "LGBM_Split_Share": 0.00065,
+      "XGB_Gain_Share": 0.00569,
+      "Mean_Share": 0.00317,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "UPS ",
+      "LGBM_Split_Share": 0.00034,
+      "XGB_Gain_Share": 0.00581,
+      "Mean_Share": 0.00308,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "No of Floors",
+      "LGBM_Split_Share": 0.00071,
+      "XGB_Gain_Share": 0.00541,
+      "Mean_Share": 0.00306,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "Water Pumps",
+      "LGBM_Split_Share": 0.00046,
+      "XGB_Gain_Share": 0.00552,
+      "Mean_Share": 0.00299,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "is_peak_hour",
+      "LGBM_Split_Share": 0.00117,
+      "XGB_Gain_Share": 0.00478,
+      "Mean_Share": 0.00298,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "Refrigerators",
+      "LGBM_Split_Share": 0.0004,
+      "XGB_Gain_Share": 0.00531,
+      "Mean_Share": 0.00286,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "uv_index",
+      "LGBM_Split_Share": 0.00086,
+      "XGB_Gain_Share": 0.00479,
+      "Mean_Share": 0.00283,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "is_weekend",
+      "LGBM_Split_Share": 0.00022,
+      "XGB_Gain_Share": 0.00458,
+      "Mean_Share": 0.0024,
+      "Track": "Track B (+Demand Lags)"
+    },
+    {
+      "Feature": "Owner/Rented",
+      "LGBM_Split_Share": 3e-05,
+      "XGB_Gain_Share": 0.00372,
+      "Mean_Share": 0.00187,
+      "Track": "Track B (+Demand Lags)"
+    }
+  ]
+}

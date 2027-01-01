@@ -9,6 +9,7 @@ import {
   Activity,
   ChevronLeft,
   ChevronRight,
+  Cpu,
   Database,
   Menu,
   Moon,
@@ -27,6 +28,7 @@ import { CommandPalette } from "@/components/shell/command-palette";
 
 const NAV_ITEMS = [
   { href: "/", label: "Overview", icon: Activity, subtitle: "Grid & Climate" },
+  { href: "/predict", label: "ML Predictor", icon: Cpu, subtitle: "Client-Side JS" },
   { href: "/explorer", label: "Dataset Audit", icon: Database, subtitle: "REWD-P Inventory" },
   { href: "/agent", label: "AG-UI Workbench", icon: Workflow, subtitle: "Shared State" },
   { href: "/settings", label: "Protocol Config", icon: SlidersHorizontal, subtitle: "Backend Hookup" },

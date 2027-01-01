@@ -18,6 +18,7 @@ import {
   ArrowUpRight,
   BarChart3,
   CloudSun,
+  Cpu,
   Droplets,
   Home,
   RotateCcw,
@@ -45,7 +46,6 @@ import {
 } from "@/components/ui/card";
 import { SimpleSelect } from "@/components/ui/select";
 import { GlassSegmented } from "@/components/ui/glass-segmented";
-import { ErrorBanner } from "@/components/ui/state-views";
 import { GeographySection } from "@/components/features/pakistan-map";
 
 type ChartMetric = "tempMeanC" | "humidityMeanPct" | "windMeanKmh" | "totalPrecipMm";
@@ -126,24 +126,27 @@ export function OverviewDashboard() {
   return (
     <div className="flex flex-col gap-5">
       {!endpointUrl ? (
-        <ErrorBanner
-          tone="warning"
-          className="border-amber-300/65 bg-amber-100/55 shadow-[0_6px_24px_-12px_rgba(180,83,9,0.22),inset_0_1px_0_rgba(255,255,255,0.8)] dark:border-amber-500/25 dark:bg-amber-500/10"
-          title="Backend & ML Inference Endpoint Pending (../backend/)"
-          message="Displaying verified REWD-P audit baselines from Ml-part. Live weather-energy forecasts and AG-UI streaming activate once ../backend/ exposes an AG-UI endpoint."
-          action={
-            <Link href="/settings">
-              <Button
-                variant="outline"
-                size="sm"
-                className="bg-white/85 dark:bg-white/[0.1]"
-              >
-                Configure Endpoint
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Button>
-            </Link>
-          }
-        />
+        <div className="glass-panel flex flex-wrap items-center justify-between gap-3 rounded-2xl border-emerald-400/35 bg-emerald-500/[0.06] px-4 py-3">
+          <div className="flex items-start gap-2.5">
+            <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+              <Cpu className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <div>
+              <p className="text-[13px] font-semibold text-foreground">
+                Client-Side JavaScript ML Inference Ready (No FastAPI Backend Needed)
+              </p>
+              <p className="text-xs text-muted-foreground">
+                Compiled LightGBM ensembles & Ridge baseline weights run natively in the browser across 456,224 cleaned REWD-P records.
+              </p>
+            </div>
+          </div>
+          <Link href="/predict">
+            <Button variant="primary" size="sm">
+              Launch JS ML Predictor
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Button>
+          </Link>
+        </div>
       ) : null}
 
       {/* Shared-state scope segmented control (sliding glass thumb) */}
@@ -510,8 +513,14 @@ export function OverviewDashboard() {
               )}
 
               <div className="mt-auto flex flex-col gap-2 pt-1">
-                <Link href="/agent" className="w-full">
+                <Link href="/predict" className="w-full">
                   <Button variant="primary" className="w-full">
+                    <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
+                    Open JS ML Predictor
+                  </Button>
+                </Link>
+                <Link href="/agent" className="w-full">
+                  <Button variant="outline" className="w-full">
                     <SquareArrowOutUpRight
                       className="h-3.5 w-3.5"
                       aria-hidden="true"

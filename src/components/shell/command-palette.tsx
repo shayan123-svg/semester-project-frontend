@@ -7,6 +7,7 @@ import { Dialog } from "@base-ui/react/dialog";
 import { Command } from "cmdk";
 import {
   Activity,
+  Cpu,
   Database,
   MapPin,
   Moon,
@@ -84,6 +85,12 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                   icon={<Activity className="h-3.5 w-3.5" aria-hidden="true" />}
                   label="Grid & Climate Overview"
                   hint="/"
+                />
+                <CommandItem
+                  onSelect={() => runAction(() => router.push("/predict"))}
+                  icon={<Cpu className="h-3.5 w-3.5" aria-hidden="true" />}
+                  label="Live JS ML Predictor & Compiled Benchmarks"
+                  hint="/predict"
                 />
                 <CommandItem
                   onSelect={() => runAction(() => router.push("/explorer"))}

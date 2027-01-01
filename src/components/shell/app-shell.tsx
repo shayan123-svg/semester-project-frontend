@@ -101,7 +101,7 @@ export function AppShell({
       {/* Desktop collapsible glass sidebar */}
       <aside
         className={cn(
-          "glass-bar hidden lg:flex flex-col shrink-0 border-y-0 border-l-0 rounded-none transition-[width] duration-200",
+          "glass-bar sticky top-0 hidden h-screen shrink-0 flex-col border-y-0 border-l-0 rounded-none transition-[width] duration-200 lg:flex",
           collapsed ? "w-[64px]" : "w-[240px]"
         )}
       >

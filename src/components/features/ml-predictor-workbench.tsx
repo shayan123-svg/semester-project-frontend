@@ -707,9 +707,9 @@ export function MlPredictorWorkbench() {
           </section>
 
           {/* STEP 2 & 3: LIVE WEATHER API + USER'S OWN HOUSE DETAILS */}
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-            {/* STEP 2: LIVE WEATHER API CARD (5 cols) */}
-            <Card className="lg:col-span-5">
+          <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
+            {/* STEP 2: LIVE WEATHER API CARD (5 cols on xl) */}
+            <Card className="xl:col-span-5">
               <CardHeader className="flex-row items-start justify-between gap-3">
                 <div className="flex items-start gap-2.5">
                   <span className="btn-primary-glass mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold text-primary-foreground">
@@ -799,7 +799,7 @@ export function MlPredictorWorkbench() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   <SliderControl
                     label="Temperature"
                     value={temperature}
@@ -880,16 +880,16 @@ export function MlPredictorWorkbench() {
               </CardContent>
             </Card>
 
-            {/* STEP 3: ENTER YOUR OWN HOUSE DETAILS (7 cols) */}
-            <Card className="lg:col-span-7">
-              <CardHeader className="flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            {/* STEP 3: ENTER YOUR OWN HOUSE DETAILS (7 cols on xl) */}
+            <Card className="xl:col-span-7">
+              <CardHeader className="flex flex-col gap-3">
                 <div className="flex items-start gap-2.5">
                   <span className="btn-primary-glass mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold text-primary-foreground">
                     3
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <CardTitle className="flex items-center gap-2">
-                      <Home className="h-4 w-4 text-primary" aria-hidden="true" />
+                      <Home className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                       Enter Your House Details
                     </CardTitle>
                     <CardDescription>
@@ -897,7 +897,10 @@ export function MlPredictorWorkbench() {
                     </CardDescription>
                   </div>
                 </div>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    Quick presets:
+                  </span>
                   {HOUSE_TEMPLATES.map((tpl) => (
                     <Button
                       key={tpl.id}
@@ -914,7 +917,7 @@ export function MlPredictorWorkbench() {
 
               <CardContent className="flex flex-col gap-4">
                 {/* House Structure & Connection */}
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                   <SliderControl
                     label="Plot Size"
                     value={propertyAreaMarla}
@@ -966,7 +969,7 @@ export function MlPredictorWorkbench() {
                 </div>
 
                 {/* Appliances Grid */}
-                <div className="glass-inset grid grid-cols-2 gap-3 rounded-2xl p-3.5 sm:grid-cols-4">
+                <div className="glass-inset grid grid-cols-2 gap-2.5 rounded-2xl p-3 sm:grid-cols-4">
                   <SliderControl
                     label="AC Units"
                     value={airConditioners}
@@ -1065,8 +1068,8 @@ export function MlPredictorWorkbench() {
                   />
                 </div>
 
-                {/* Connection Type, Ownership, and Optional Recent Usage */}
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                {/* Connection Type, Ownership, and Prediction Mode */}
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div>
                     <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                       WAPDA Meter Type
@@ -1102,25 +1105,33 @@ export function MlPredictorWorkbench() {
                       ]}
                     />
                   </div>
-                  <div>
-                    <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                </div>
+
+                <div className="glass-inset flex flex-wrap items-center justify-between gap-2.5 rounded-xl px-3 py-2.5">
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                       Prediction Mode
-                    </label>
-                    <GlassSegmented
-                      ariaLabel="Prediction mode"
-                      layoutId="user-track-thumb"
-                      size="sm"
-                      value={track}
-                      onChange={(next) => {
-                        setTrack(next as ModelTrack);
-                        setIsDirty(true);
-                      }}
-                      options={[
-                        { value: "track_a", label: "House + Weather" },
-                        { value: "track_b", label: "+ Recent Usage" },
-                      ]}
-                    />
+                    </p>
+                    <p className="text-[11px] text-muted-foreground">
+                      {track === "track_a"
+                        ? "Cold start from house & weather only"
+                        : "Uses 1h & 24h recent kW readings"}
+                    </p>
                   </div>
+                  <GlassSegmented
+                    ariaLabel="Prediction mode"
+                    layoutId="user-track-thumb"
+                    size="sm"
+                    value={track}
+                    onChange={(next) => {
+                      setTrack(next as ModelTrack);
+                      setIsDirty(true);
+                    }}
+                    options={[
+                      { value: "track_a", label: "House + Weather" },
+                      { value: "track_b", label: "+ Recent Usage" },
+                    ]}
+                  />
                 </div>
 
                 {track === "track_b" ? (
@@ -1854,51 +1865,51 @@ function SliderControl({
     Number(Math.min(max, Math.max(min, v)).toFixed(decimals));
 
   return (
-    <div className="flex flex-col gap-1.5">
-      <div className="flex items-center justify-between gap-2 text-xs">
-        <span className="truncate font-medium text-muted-foreground">{label}</span>
-        <div className="flex items-center gap-1">
-          <button
-            type="button"
-            onClick={() => onChange(clamp(value - step))}
-            disabled={value <= min}
-            aria-label={`Decrease ${label}`}
-            className="flex h-6 w-6 items-center justify-center rounded-md border border-border bg-white/75 text-foreground transition-colors hover:bg-white disabled:opacity-40 cursor-pointer dark:bg-white/[0.08] dark:hover:bg-white/[0.15]"
-          >
-            <Minus className="h-3 w-3" aria-hidden="true" />
-          </button>
-          <input
-            type="number"
-            min={min}
-            max={max}
-            step={step}
-            value={value}
-            onChange={(e) => {
-              const raw = e.target.value;
-              if (raw === "") return;
-              const num = Number(raw);
-              if (Number.isFinite(num)) {
-                onChange(clamp(num));
-              }
-            }}
-            aria-label={`${label} numeric input`}
-            className="h-6 w-14 rounded-md border border-border bg-white/85 px-1 text-center font-mono text-xs font-semibold tabular-nums text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:bg-white/[0.08]"
-          />
-          <button
-            type="button"
-            onClick={() => onChange(clamp(value + step))}
-            disabled={value >= max}
-            aria-label={`Increase ${label}`}
-            className="flex h-6 w-6 items-center justify-center rounded-md border border-border bg-white/75 text-foreground transition-colors hover:bg-white disabled:opacity-40 cursor-pointer dark:bg-white/[0.08] dark:hover:bg-white/[0.15]"
-          >
-            <Plus className="h-3 w-3" aria-hidden="true" />
-          </button>
-          {unit ? (
-            <span className="font-mono text-[11px] text-muted-foreground">
-              {unit.trim()}
-            </span>
-          ) : null}
-        </div>
+    <div className="flex flex-col gap-2 rounded-xl border border-white/60 bg-white/55 p-2.5 dark:border-white/[0.07] dark:bg-white/[0.03]">
+      <div className="flex items-baseline justify-between gap-1.5 text-xs">
+        <span className="font-medium leading-tight text-foreground">{label}</span>
+        {unit ? (
+          <span className="shrink-0 font-mono text-[11px] text-muted-foreground">
+            {unit.trim()}
+          </span>
+        ) : null}
+      </div>
+      <div className="flex items-center gap-1">
+        <button
+          type="button"
+          onClick={() => onChange(clamp(value - step))}
+          disabled={value <= min}
+          aria-label={`Decrease ${label}`}
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border bg-white/80 text-foreground transition-colors hover:bg-white disabled:opacity-40 cursor-pointer dark:bg-white/[0.08] dark:hover:bg-white/[0.15]"
+        >
+          <Minus className="h-3 w-3" aria-hidden="true" />
+        </button>
+        <input
+          type="number"
+          min={min}
+          max={max}
+          step={step}
+          value={value}
+          onChange={(e) => {
+            const raw = e.target.value;
+            if (raw === "") return;
+            const num = Number(raw);
+            if (Number.isFinite(num)) {
+              onChange(clamp(num));
+            }
+          }}
+          aria-label={`${label} numeric input`}
+          className="h-7 min-w-0 flex-1 rounded-lg border border-border bg-white/90 px-1 text-center font-mono text-xs font-semibold tabular-nums text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:bg-white/[0.08]"
+        />
+        <button
+          type="button"
+          onClick={() => onChange(clamp(value + step))}
+          disabled={value >= max}
+          aria-label={`Increase ${label}`}
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border bg-white/80 text-foreground transition-colors hover:bg-white disabled:opacity-40 cursor-pointer dark:bg-white/[0.08] dark:hover:bg-white/[0.15]"
+        >
+          <Plus className="h-3 w-3" aria-hidden="true" />
+        </button>
       </div>
       <input
         type="range"

@@ -4,7 +4,7 @@ import { OverviewHero } from "@/components/features/overview-hero";
 
 const TITLE = "Grid & Climate Overview";
 const DESCRIPTION =
-  "Verified REWD-P residential electricity and meteorological baselines across six Pakistani cities, synchronized with the AG-UI shared-state store.";
+  "Verified REWD-P residential electricity and meteorological baselines across six Pakistani cities with client-side JavaScript ML prediction.";
 
 export default function HomePage() {
   return (

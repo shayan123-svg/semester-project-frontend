@@ -4,8 +4,8 @@ import { ProtocolSettings } from "@/components/features/protocol-settings";
 export default function SettingsPage() {
   return (
     <AppShell
-      title="Backend & Protocol Readiness"
-      description="Configure the AG-UI backend endpoint URL, probe reachability, and verify protocol capabilities."
+      title="System & Weather API Status"
+      description="Inspect compiled client-side JavaScript ML models, dataset cleaning audit metrics, and Open-Meteo live weather connectivity."
     >
       <ProtocolSettings />
     </AppShell>

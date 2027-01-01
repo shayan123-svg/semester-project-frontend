@@ -1,13 +1,13 @@
 import { AppShell } from "@/components/shell/app-shell";
-import { AguiWorkbench } from "@/components/features/agui-workbench";
+import { MlPredictorWorkbench } from "@/components/features/ml-predictor-workbench";
 
-export default function AgentPage() {
+export default function AgentReplacedPage() {
   return (
     <AppShell
-      title="AG-UI Shared-State Workbench"
-      description="Inspect bidirectional shared state, RFC 6902 JSON Patch deltas, tool execution, and real HttpAgent runs against ../backend/."
+      title="ML Predictor & Live Weather"
+      description="Select a Pakistani city card, inspect current live weather via Open-Meteo, configure household features, and run client-side JS predictions."
     >
-      <AguiWorkbench />
+      <MlPredictorWorkbench />
     </AppShell>
   );
 }

@@ -9,7 +9,7 @@ import {
   REWDP_CITY_BASELINES,
   type CityBaseline,
 } from "@/data/rewdp-reference";
-import { useAguiStore } from "@/store/agui-store";
+import { useAppStore } from "@/store/app-store";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/badge";
 import {
@@ -29,8 +29,8 @@ export function DatasetExplorer() {
     null
   );
 
-  const selectedCity = useAguiStore((s) => s.sharedState.selectedCity);
-  const updateSharedStateLocal = useAguiStore((s) => s.updateSharedStateLocal);
+  const selectedCity = useAppStore((s) => s.selectedCity);
+  const setSelectedCity = useAppStore((s) => s.setSelectedCity);
 
   const filteredCities = React.useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -49,7 +49,7 @@ export function DatasetExplorer() {
 
   const clearFilters = () => {
     setQuery("");
-    updateSharedStateLocal({ selectedCity: "all" }, "Dataset explorer reset");
+    setSelectedCity("all");
   };
 
   return (
@@ -271,17 +271,12 @@ export function DatasetExplorer() {
                   <Button
                     variant="primary"
                     onClick={() => {
-                      updateSharedStateLocal(
-                        { selectedCity: inspectedCity.id },
-                        "Dataset drawer"
-                      );
-                      toast.success(
-                        `AG-UI shared state focused on ${inspectedCity.name}`
-                      );
+                      setSelectedCity(inspectedCity.id);
+                      toast.success(`City scope focused on ${inspectedCity.name}`);
                       setInspectedCity(null);
                     }}
                   >
-                    Focus in AG-UI Shared State
+                    Focus City Scope
                   </Button>
                 </div>
               </div>

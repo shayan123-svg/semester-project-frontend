@@ -1,7 +1,7 @@
 import type { CityId } from "@/data/rewdp-reference";
 
 export interface HouseholdProfile {
-  houseId: string;
+  houseId?: string;
   city: CityId;
   people: number;
   propertyAreaMarla: number;
@@ -77,7 +77,9 @@ export function buildFeatureMap(input: PredictionInputs): FeatureMap {
   const wind = Math.max(input.windSpeed, 0);
 
   const cdh = Math.max(t - 24.0, 0.0);
+  const cdh26 = Math.max(t - 26.0, 0.0);
   const hdh = Math.max(18.0 - t, 0.0);
+  const hdh20 = Math.max(20.0 - t, 0.0);
   const vaporPress = (hum / 100.0) * 6.105 * Math.exp((17.27 * t) / (237.7 + t));
   const apparentTemp = t + 0.33 * vaporPress - 0.7 * wind - 4.0;
 
@@ -150,9 +152,19 @@ export function buildFeatureMap(input: PredictionInputs): FeatureMap {
     cooling_capacity_index: coolingCap,
     heating_capacity_index: heatingCap,
 
-    // Interactions (2)
+    // Interactions & base load (8)
     ac_x_cdh: h.airConditioners * cdh,
     heater_x_hdh: h.electricHeaters * hdh,
+    cdh_26: cdh26,
+    ac_x_cdh_26: h.airConditioners * cdh26,
+    ac_x_apparent: h.airConditioners * Math.max(apparentTemp - 26.0, 0.0),
+    hdh_20: hdh20,
+    heater_x_hdh_20: h.electricHeaters * hdh20,
+    base_load_index:
+      h.people * 0.08 +
+      h.refrigerators * 0.15 +
+      h.ceilingFans * 0.025 +
+      h.waterPumps * 0.08,
 
     // Cyclical & time (10)
     wind_direction_sin: Math.sin(windRad),
@@ -166,9 +178,9 @@ export function buildFeatureMap(input: PredictionInputs): FeatureMap {
     is_weekend: isWeekend,
     is_peak_hour: isPeakHour,
 
-    // Categoricals (4)
+    // Categoricals (3 for user-house models; house_id optional)
     city: input.city,
-    house_id: h.houseId,
+    house_id: h.houseId ?? "custom_user_house",
     "Wapda Connection type": h.wapdaConnection,
     "Owner/Rented": h.ownerRented,
 

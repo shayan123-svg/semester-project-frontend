@@ -5,9 +5,9 @@ import { Providers } from "@/components/providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "REWD-P Grid & Climate Telemetry | AG-UI Workbench",
+  title: "REWD-P Grid & Climate Telemetry | Electricity Demand Predictor",
   description:
-    "Liquid-glass frontend for Pakistan Residential Electricity Consumption Analysis & Prediction (REWD-P) with AG-UI shared-state integration.",
+    "Liquid-glass frontend for Pakistan Residential Electricity Consumption Analysis & Prediction (REWD-P) with live Open-Meteo weather and client-side JS ML inference.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

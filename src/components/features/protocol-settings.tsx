@@ -1,9 +1,11 @@
 "use client";
 
 import * as React from "react";
-import { Check, PlugZap } from "lucide-react";
+import Link from "next/link";
+import { CheckCircle2, CloudSun, Cpu, PlugZap } from "lucide-react";
 import { toast } from "sonner";
-import { useAguiStore } from "@/store/agui-store";
+import { COMPILED_ML_RESULTS } from "@/data/compiled-results";
+import { fetchLiveCityWeather } from "@/lib/weather/open-meteo";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/badge";
 import {
@@ -14,50 +16,23 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
-/** Configuration & live reachability check for the upcoming `../backend/` AG-UI server. */
+/** Client-side ML engine & Open-Meteo Weather API status panel (no FastAPI backend). */
 export function ProtocolSettings() {
-  const endpointUrl = useAguiStore((s) => s.endpointUrl);
-  const setEndpointUrl = useAguiStore((s) => s.setEndpointUrl);
-  const connectionStatus = useAguiStore((s) => s.connectionStatus);
-
-  const [draftUrl, setDraftUrl] = React.useState(endpointUrl);
   const [probing, setProbing] = React.useState(false);
   const [probeResult, setProbeResult] = React.useState<string | null>(null);
+  const { audit } = COMPILED_ML_RESULTS;
 
-  const handleSave = (e: React.FormEvent) => {
-    e.preventDefault();
-    const trimmed = draftUrl.trim();
-    if (trimmed && !/^https?:\/\//i.test(trimmed)) {
-      toast.error("Endpoint URL must start with http:// or https://");
-      return;
-    }
-    setEndpointUrl(trimmed);
-    setProbeResult(null);
-    toast.success(
-      trimmed
-        ? "AG-UI endpoint saved in session store"
-        : "AG-UI endpoint cleared"
-    );
-  };
-
-  const handleProbe = async () => {
-    const target = draftUrl.trim();
-    if (!target) {
-      toast.error("Enter an endpoint URL first.");
-      return;
-    }
+  const handleProbeWeather = async () => {
     setProbing(true);
     setProbeResult(null);
     try {
-      const response = await fetch(target, { method: "OPTIONS" });
-      const msg = `Server responded with HTTP ${response.status} ${response.statusText || ""}`.trim();
+      const wx = await fetchLiveCityWeather("islamabad");
+      const msg = `Open-Meteo OK — Islamabad live: ${wx.temperature.toFixed(1)}°C, ${wx.humidity}% RH (${wx.weatherLabel})`;
       setProbeResult(msg);
       toast.success(msg);
     } catch (err) {
       const msg =
-        err instanceof Error
-          ? `Probe failed: ${err.message}`
-          : "Endpoint unreachable";
+        err instanceof Error ? `Weather API error: ${err.message}` : "Weather API unreachable";
       setProbeResult(msg);
       toast.error(msg);
     } finally {
@@ -69,95 +44,89 @@ export function ProtocolSettings() {
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
       <Card>
         <CardHeader>
-          <CardTitle>AG-UI Backend Endpoint</CardTitle>
+          <CardTitle className="flex items-center gap-2">
+            <Cpu className="h-4 w-4 text-primary" aria-hidden="true" />
+            Client-Side JS Inference Engine
+          </CardTitle>
           <CardDescription>
-            Configure the HTTP/SSE endpoint exposed by `../backend/` (or set
-            `NEXT_PUBLIC_AGUI_ENDPOINT` in `.env.local`).
+            Predictions execute 100% locally in your browser using compiled LightGBM trees and Ridge weights exported from `Ml-part`.
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
-          <form onSubmit={handleSave} className="space-y-3">
-            <div className="flex flex-col gap-1.5">
-              <label
-                htmlFor="agui-endpoint-input"
-                className="text-xs font-medium text-foreground"
-              >
-                Endpoint URL
-              </label>
-              <input
-                id="agui-endpoint-input"
-                type="url"
-                value={draftUrl}
-                onChange={(e) => setDraftUrl(e.target.value)}
-                placeholder="http://localhost:8000/agui"
-                className="h-9 rounded-full border border-white/55 bg-[var(--glass-weak)] px-3.5 font-mono text-xs text-foreground placeholder:text-muted-foreground backdrop-blur-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-white/[0.08]"
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <Button type="submit" size="sm">
-                <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                Save Endpoint
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                isLoading={probing}
-                onClick={handleProbe}
-                disabled={!draftUrl.trim()}
-              >
-                <PlugZap className="h-3.5 w-3.5" aria-hidden="true" />
-                Probe Reachability
-              </Button>
-            </div>
-          </form>
-
-          <div className="glass-inset rounded-xl p-3 text-xs">
+        <CardContent className="space-y-3">
+          <div className="glass-inset space-y-2 rounded-xl p-3.5 text-xs">
             <div className="flex items-center justify-between">
-              <span className="text-muted-foreground">Current Store Status</span>
-              <StatusBadge tone={endpointUrl ? "success" : "warning"}>
-                {connectionStatus}
+              <span className="text-muted-foreground">Inference Runtime</span>
+              <StatusBadge tone="success">
+                <CheckCircle2 className="mr-1 h-3 w-3" aria-hidden="true" />
+                Browser JS (Zero Backend)
               </StatusBadge>
             </div>
-            {probeResult ? (
-              <p className="mt-2 font-mono text-[11px] text-foreground">
-                {probeResult}
-              </p>
-            ) : null}
+            <div className="flex items-center justify-between">
+              <span className="text-muted-foreground">Track A Model (User House)</span>
+              <span className="font-mono text-foreground">/models/user_house_track_a_lgbm.json (R² 0.641)</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-muted-foreground">Track B Model (User House)</span>
+              <span className="font-mono text-foreground">/models/user_house_track_b_lgbm.json</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-muted-foreground">Cleaned Dataset</span>
+              <span className="font-mono text-foreground">
+                {audit.cleaned_hourly_rows.toLocaleString()} rows · {audit.metadata_audit.houses} houses
+              </span>
+            </div>
           </div>
+
+          <Link href="/predict" className="inline-block">
+            <Button variant="primary" size="sm">
+              Open ML Predictor
+            </Button>
+          </Link>
         </CardContent>
       </Card>
 
       <Card>
         <CardHeader>
-          <CardTitle>Installed Protocol Capabilities</CardTitle>
+          <CardTitle className="flex items-center gap-2">
+            <CloudSun className="h-4 w-4 text-amber-500" aria-hidden="true" />
+            Live Weather API (Open-Meteo)
+          </CardTitle>
           <CardDescription>
-            SDK contract ready in `src/lib/agui/` for Phase 5 backend integration.
+            Free, zero-key meteorological endpoint feeding real-time city weather into the predictor.
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-3 text-[13px] text-muted-foreground">
-          <div className="glass-inset rounded-xl p-3 font-mono text-xs text-foreground">
-            <p>@ag-ui/core: 1.0.4</p>
-            <p>@ag-ui/client: 1.0.4 (HttpAgent)</p>
-            <p>fast-json-patch: 3.1.1 (RFC 6902 STATE_DELTA)</p>
+        <CardContent className="space-y-3">
+          <div className="glass-inset space-y-2 rounded-xl p-3.5 text-xs">
+            <div className="flex items-center justify-between">
+              <span className="text-muted-foreground">Provider</span>
+              <span className="font-mono text-foreground">api.open-meteo.com/v1/forecast</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-muted-foreground">Timezone</span>
+              <span className="font-mono text-foreground">Asia/Karachi (PKT)</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-muted-foreground">Supported Cities</span>
+              <span className="font-mono text-foreground">6 Pakistani cities</span>
+            </div>
           </div>
-          <ul className="list-disc space-y-1.5 pl-5">
-            <li>
-              <strong className="text-foreground">Lifecycle Events:</strong>{" "}
-              `RUN_STARTED`, `RUN_FINISHED` (`success`, `interrupt`, `cancelled`),
-              `RUN_ERROR`.
-            </li>
-            <li>
-              <strong className="text-foreground">Shared State Sync:</strong>{" "}
-              `STATE_SNAPSHOT` full replacement and `STATE_DELTA` RFC 6902 patches
-              validated at the boundary.
-            </li>
-            <li>
-              <strong className="text-foreground">Tools & HITL:</strong>{" "}
-              `TOOL_CALL_*` streaming status and `resume` interrupt approval/rejection.
-            </li>
-          </ul>
+
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            isLoading={probing}
+            onClick={handleProbeWeather}
+          >
+            <PlugZap className="h-3.5 w-3.5" aria-hidden="true" />
+            Test Live Weather API
+          </Button>
+
+          {probeResult ? (
+            <p className="glass-inset rounded-xl px-3 py-2 font-mono text-xs text-foreground">
+              {probeResult}
+            </p>
+          ) : null}
         </CardContent>
       </Card>
     </div>

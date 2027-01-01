@@ -15,23 +15,22 @@ import {
   Search,
   SlidersHorizontal,
   Sun,
-  Workflow,
 } from "lucide-react";
 import { toast } from "sonner";
 import { REWDP_CITY_BASELINES } from "@/data/rewdp-reference";
-import { useAguiStore } from "@/store/agui-store";
+import { useAppStore } from "@/store/app-store";
 
 interface CommandPaletteProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
 
-/** Application-wide command menu (⌘K / Ctrl+K) for route, city-state, and theme actions. */
+/** Application-wide command menu (⌘K / Ctrl+K) for route, city-filter, and theme actions. */
 export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   const router = useRouter();
   const { resolvedTheme, setTheme } = useTheme();
-  const updateSharedStateLocal = useAguiStore((s) => s.updateSharedStateLocal);
-  const resetSharedState = useAguiStore((s) => s.resetSharedState);
+  const setSelectedCity = useAppStore((s) => s.setSelectedCity);
+  const resetFilters = useAppStore((s) => s.resetFilters);
 
   React.useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -99,31 +98,22 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                   hint="/explorer"
                 />
                 <CommandItem
-                  onSelect={() => runAction(() => router.push("/agent"))}
-                  icon={<Workflow className="h-3.5 w-3.5" aria-hidden="true" />}
-                  label="AG-UI Shared-State Workbench"
-                  hint="/agent"
-                />
-                <CommandItem
                   onSelect={() => runAction(() => router.push("/settings"))}
                   icon={<SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />}
-                  label="Backend & Protocol Readiness"
+                  label="System & Weather API Status"
                   hint="/settings"
                 />
               </Command.Group>
 
               <Command.Group
-                heading="Shared-State City Scope"
+                heading="City Scope"
                 className="mt-1 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wider [&_[cmdk-group-heading]]:text-muted-foreground"
               >
                 <CommandItem
                   onSelect={() =>
                     runAction(() => {
-                      updateSharedStateLocal(
-                        { selectedCity: "all" },
-                        "Command palette"
-                      );
-                      toast.success("Shared state updated: All 6 Pakistani cities");
+                      setSelectedCity("all");
+                      toast.success("City filter updated: All 6 Pakistani cities");
                     })
                   }
                   icon={<MapPin className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -135,11 +125,8 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                     key={city.id}
                     onSelect={() =>
                       runAction(() => {
-                        updateSharedStateLocal(
-                          { selectedCity: city.id },
-                          "Command palette"
-                        );
-                        toast.success(`Shared state city set to ${city.name}`);
+                        setSelectedCity(city.id);
+                        toast.success(`City scope set to ${city.name}`);
                       })
                     }
                     icon={<MapPin className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -175,12 +162,12 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                 <CommandItem
                   onSelect={() =>
                     runAction(() => {
-                      resetSharedState();
-                      toast.success("AG-UI shared state reset to defaults");
+                      resetFilters();
+                      toast.success("Filters reset to defaults");
                     })
                   }
                   icon={<RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />}
-                  label="Reset AG-UI Shared State"
+                  label="Reset City & Model Filters"
                 />
               </Command.Group>
             </Command.List>

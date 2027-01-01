@@ -16,11 +16,9 @@ import {
   Search,
   SlidersHorizontal,
   Sun,
-  Workflow,
-  Zap,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useAguiStore } from "@/store/agui-store";
+import { useAppStore } from "@/store/app-store";
 import { REWDP_CITY_BASELINES } from "@/data/rewdp-reference";
 import { StatusBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -28,28 +26,10 @@ import { CommandPalette } from "@/components/shell/command-palette";
 
 const NAV_ITEMS = [
   { href: "/", label: "Overview", icon: Activity, subtitle: "Grid & Climate" },
-  { href: "/predict", label: "ML Predictor", icon: Cpu, subtitle: "Client-Side JS" },
+  { href: "/predict", label: "ML Predictor", icon: Cpu, subtitle: "Weather & JS ML" },
   { href: "/explorer", label: "Dataset Audit", icon: Database, subtitle: "REWD-P Inventory" },
-  { href: "/agent", label: "AG-UI Workbench", icon: Workflow, subtitle: "Shared State" },
-  { href: "/settings", label: "Protocol Config", icon: SlidersHorizontal, subtitle: "Backend Hookup" },
+  { href: "/settings", label: "System & API", icon: SlidersHorizontal, subtitle: "Weather & Models" },
 ] as const;
-
-function getStatusBadgeProps(status: ReturnType<typeof useAguiStore.getState>["connectionStatus"]) {
-  switch (status) {
-    case "streaming":
-      return { tone: "info" as const, label: "AG-UI Streaming" };
-    case "connecting":
-      return { tone: "info" as const, label: "Connecting" };
-    case "interrupted":
-      return { tone: "warning" as const, label: "Approval Pending" };
-    case "error":
-      return { tone: "danger" as const, label: "AG-UI Error" };
-    case "idle":
-      return { tone: "success" as const, label: "AG-UI Ready" };
-    default:
-      return { tone: "warning" as const, label: "Backend Pending" };
-  }
-}
 
 /** Liquid-glass shell with translucent collapsible sidebar, mobile drawer, and ⌘K palette. */
 export function AppShell({
@@ -75,16 +55,12 @@ export function AppShell({
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [cmdOpen, setCmdOpen] = React.useState(false);
 
-  const selectedCity = useAguiStore((s) => s.sharedState.selectedCity);
-  const stateRevision = useAguiStore((s) => s.stateRevision);
-  const connectionStatus = useAguiStore((s) => s.connectionStatus);
+  const selectedCity = useAppStore((s) => s.selectedCity);
 
   const activeCityName =
     selectedCity === "all"
       ? "All 6 Cities"
       : REWDP_CITY_BASELINES.find((c) => c.id === selectedCity)?.name ?? selectedCity;
-
-  const statusMeta = getStatusBadgeProps(connectionStatus);
 
   const navContent = (isCompact: boolean, onNavigate?: () => void) => (
     <nav aria-label="Primary navigation" className="flex flex-col gap-1 px-2.5 py-3">
@@ -134,16 +110,19 @@ export function AppShell({
             href="/"
             className="flex items-center gap-2 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full"
           >
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full btn-primary-glass text-primary-foreground">
-              <Zap className="h-3.5 w-3.5" aria-hidden="true" />
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/rewdp-logo.png"
+              alt="REWD-P Grid logo"
+              className="h-8 w-8 shrink-0 rounded-xl shadow-sm"
+            />
             {!collapsed ? (
               <span className="flex flex-col leading-none">
                 <span className="text-[13px] font-semibold tracking-tight text-foreground">
                   REWD-P Grid
                 </span>
                 <span className="font-mono text-[10px] text-muted-foreground mt-0.5">
-                  AG-UI WORKBENCH
+                  ML FORECASTER
                 </span>
               </span>
             ) : null}
@@ -168,11 +147,8 @@ export function AppShell({
           <div className="border-t border-white/40 p-3 text-[11px] text-muted-foreground dark:border-white/[0.06]">
             <div className="flex items-center justify-between">
               <span>Dataset v1.0.0</span>
-              <span
-                className="font-mono font-medium text-foreground tabular-nums"
-                title="Shared state revision"
-              >
-                r{stateRevision}
+              <span className="font-mono font-medium text-foreground">
+                456k rows
               </span>
             </div>
             <div className="mt-1 flex items-center justify-between gap-2">
@@ -210,9 +186,12 @@ export function AppShell({
                 <Drawer.Content className="glass-bar fixed inset-y-0 left-0 z-50 flex w-[260px] flex-col rounded-none border-y-0 border-l-0 outline-none">
                   <Drawer.Title className="sr-only">Navigation Menu</Drawer.Title>
                   <div className="flex h-[52px] items-center gap-2 border-b border-white/40 px-4 dark:border-white/[0.06]">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full btn-primary-glass text-primary-foreground">
-                      <Zap className="h-3.5 w-3.5" aria-hidden="true" />
-                    </span>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/images/rewdp-logo.png"
+                      alt="REWD-P Grid logo"
+                      className="h-8 w-8 shrink-0 rounded-xl shadow-sm"
+                    />
                     <span className="text-[13px] font-semibold">REWD-P Grid</span>
                   </div>
                   <div className="flex-1 overflow-y-auto">
@@ -251,11 +230,11 @@ export function AppShell({
             </button>
 
             <Link
-              href="/agent"
+              href="/predict"
               className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full"
             >
-              <StatusBadge tone={statusMeta.tone} dot>
-                {statusMeta.label}
+              <StatusBadge tone="success" dot>
+                JS ML Ready
               </StatusBadge>
             </Link>
 

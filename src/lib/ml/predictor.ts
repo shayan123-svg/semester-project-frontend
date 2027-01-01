@@ -1,4 +1,4 @@
-import linearBaselinesJson from "@/data/linear-baselines.json";
+import userHouseLinearJson from "@/data/user-house-linear.json";
 import { buildFeatureMap, type FeatureMap, type PredictionInputs } from "@/lib/ml/features";
 
 export type ModelTrack = "track_a" | "track_b";
@@ -29,16 +29,19 @@ interface LinearBaselineSpec {
   cat_drop_idx: number[];
 }
 
-const LINEAR_BASELINES = linearBaselinesJson as Record<ModelTrack, LinearBaselineSpec>;
+const LINEAR_BASELINES = userHouseLinearJson as Record<ModelTrack, LinearBaselineSpec>;
 
 const MODEL_CACHE: Partial<Record<ModelTrack, CompiledLGBMModel>> = {};
 
-/** Fetch and cache a compiled LightGBM JSON model from `/models/` in the browser. */
+/** Fetch and cache a compiled User-House LightGBM JSON model from `/models/` in the browser. */
 export async function loadCompiledLGBM(track: ModelTrack): Promise<CompiledLGBMModel> {
   const cached = MODEL_CACHE[track];
   if (cached) return cached;
 
-  const url = track === "track_a" ? "/models/track_a_lgbm.json" : "/models/track_b_lgbm.json";
+  const url =
+    track === "track_a"
+      ? "/models/user_house_track_a_lgbm.json"
+      : "/models/user_house_track_b_lgbm.json";
   const res = await fetch(url);
   if (!res.ok) {
     throw new Error(`Failed to load compiled model ${url}: HTTP ${res.status}`);

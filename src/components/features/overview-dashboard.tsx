@@ -23,7 +23,6 @@ import {
   Home,
   RotateCcw,
   ShieldCheck,
-  SquareArrowOutUpRight,
   Thermometer,
   Zap,
 } from "lucide-react";
@@ -34,7 +33,7 @@ import {
   REWDP_DATASET_SUMMARY,
   type CityId,
 } from "@/data/rewdp-reference";
-import { useAguiStore } from "@/store/agui-store";
+import { useAppStore } from "@/store/app-store";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/badge";
 import {
@@ -69,19 +68,13 @@ const METRIC_OPTIONS: Array<{
   { value: "totalPrecipMm", label: "Total Precipitation", unit: "mm", shortUnit: "", decimals: 0 },
 ];
 
-/** Main overview displaying REWD-P verified city baselines synchronized with AG-UI shared state. */
+/** Main overview displaying REWD-P verified city baselines synchronized across the app store. */
 export function OverviewDashboard() {
   const [chartMetric, setChartMetric] = React.useState<ChartMetric>("tempMeanC");
-  const selectedCity = useAguiStore((s) => s.sharedState.selectedCity);
-  const aggregationGranularity = useAguiStore(
-    (s) => s.sharedState.aggregationGranularity
-  );
-  const modelComparisonMode = useAguiStore(
-    (s) => s.sharedState.modelComparisonMode
-  );
-  const endpointUrl = useAguiStore((s) => s.endpointUrl);
-  const stateRevision = useAguiStore((s) => s.stateRevision);
-  const updateSharedStateLocal = useAguiStore((s) => s.updateSharedStateLocal);
+  const selectedCity = useAppStore((s) => s.selectedCity);
+  const aggregationGranularity = useAppStore((s) => s.aggregationGranularity);
+  const modelComparisonMode = useAppStore((s) => s.modelComparisonMode);
+  const setSelectedCity = useAppStore((s) => s.setSelectedCity);
 
   const focusedCity =
     selectedCity === "all"
@@ -115,44 +108,42 @@ export function OverviewDashboard() {
       );
 
   const handleCitySelect = (cityId: "all" | CityId) => {
-    updateSharedStateLocal({ selectedCity: cityId }, "Overview city selector");
+    setSelectedCity(cityId);
     const label =
       cityId === "all"
         ? "All 6 cities"
         : REWDP_CITY_BASELINES.find((c) => c.id === cityId)?.name ?? cityId;
-    toast.success(`Shared state scope: ${label}`);
+    toast.success(`City scope: ${label}`);
   };
 
   return (
     <div className="flex flex-col gap-5">
-      {!endpointUrl ? (
-        <div className="glass-panel flex flex-wrap items-center justify-between gap-3 rounded-2xl border-emerald-400/35 bg-emerald-500/[0.06] px-4 py-3">
-          <div className="flex items-start gap-2.5">
-            <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
-              <Cpu className="h-4 w-4" aria-hidden="true" />
-            </span>
-            <div>
-              <p className="text-[13px] font-semibold text-foreground">
-                Client-Side JavaScript ML Inference Ready (No FastAPI Backend Needed)
-              </p>
-              <p className="text-xs text-muted-foreground">
-                Compiled LightGBM ensembles & Ridge baseline weights run natively in the browser across 456,224 cleaned REWD-P records.
-              </p>
-            </div>
+      <div className="glass-panel flex flex-wrap items-center justify-between gap-3 rounded-2xl border-emerald-400/35 bg-emerald-500/[0.06] px-4 py-3">
+        <div className="flex items-start gap-2.5">
+          <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+            <Cpu className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <div>
+            <p className="text-[13px] font-semibold text-foreground">
+              Client-Side JavaScript ML Inference Ready (Live Open-Meteo Weather)
+            </p>
+            <p className="text-xs text-muted-foreground">
+              Select a city card, fetch real-time current weather, and run compiled LightGBM + Ridge predictions directly in the browser.
+            </p>
           </div>
-          <Link href="/predict">
-            <Button variant="primary" size="sm">
-              Launch JS ML Predictor
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Button>
-          </Link>
         </div>
-      ) : null}
+        <Link href="/predict">
+          <Button variant="primary" size="sm">
+            Launch JS ML Predictor
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Button>
+        </Link>
+      </div>
 
-      {/* Shared-state scope segmented control (sliding glass thumb) */}
+      {/* City scope segmented control (sliding glass thumb) */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <GlassSegmented
-          ariaLabel="City shared-state scope"
+          ariaLabel="City scope"
           layoutId="city-scope-thumb"
           value={selectedCity}
           onChange={(next) => handleCitySelect(next as "all" | CityId)}
@@ -168,7 +159,7 @@ export function OverviewDashboard() {
 
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <StatusBadge tone="primary">
-            rev {stateRevision} · {aggregationGranularity}
+            456,224 clean hrs · {aggregationGranularity}
           </StatusBadge>
           {selectedCity !== "all" ? (
             <Button
@@ -462,10 +453,10 @@ export function OverviewDashboard() {
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-primary/12 text-primary">
                   <Zap className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <CardTitle>Active AG-UI Context</CardTitle>
+                <CardTitle>Active Model & City Scope</CardTitle>
               </div>
               <CardDescription>
-                Frontend state transmitted to the backend agent on every turn.
+                Client-side LightGBM & Ridge inference context synchronized across pages.
               </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-3.5">
@@ -489,9 +480,9 @@ export function OverviewDashboard() {
                   </span>
                 </div>
                 <div className="flex justify-between py-0.5">
-                  <span className="text-muted-foreground">revision</span>
-                  <span className="font-semibold text-foreground">
-                    r{stateRevision}
+                  <span className="text-muted-foreground">weatherAPI</span>
+                  <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+                    Open-Meteo Live
                   </span>
                 </div>
               </div>
@@ -507,8 +498,7 @@ export function OverviewDashboard() {
                 </div>
               ) : (
                 <p className="text-xs leading-relaxed text-muted-foreground">
-                  Select any city bar or pill to narrow the AG-UI context, or open
-                  the Workbench to inspect live JSON Patch diffs.
+                  Select any city bar or pill to narrow the scope, or open the ML Predictor to run live weather-based demand forecasts.
                 </p>
               )}
 
@@ -517,15 +507,6 @@ export function OverviewDashboard() {
                   <Button variant="primary" className="w-full">
                     <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
                     Open JS ML Predictor
-                  </Button>
-                </Link>
-                <Link href="/agent" className="w-full">
-                  <Button variant="outline" className="w-full">
-                    <SquareArrowOutUpRight
-                      className="h-3.5 w-3.5"
-                      aria-hidden="true"
-                    />
-                    Open AG-UI Workbench
                   </Button>
                 </Link>
                 <Link href="/explorer" className="w-full">

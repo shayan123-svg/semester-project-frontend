@@ -20,7 +20,7 @@ import {
   type CityBaseline,
   type CityId,
 } from "@/data/rewdp-reference";
-import { useAguiStore } from "@/store/agui-store";
+import { useAppStore } from "@/store/app-store";
 import {
   Card,
   CardContent,
@@ -68,12 +68,12 @@ export function ZoneIcon({
 /** Interactive 3D/2D Pakistan map synchronizing `selectedCity` across AG-UI shared state. */
 export function PakistanCityMap() {
   const [viewMode, setViewMode] = React.useState<"3d" | "2d">("3d");
-  const selectedCity = useAguiStore((s) => s.sharedState.selectedCity);
-  const updateSharedStateLocal = useAguiStore((s) => s.updateSharedStateLocal);
+  const selectedCity = useAppStore((s) => s.selectedCity);
+  const setSelectedCity = useAppStore((s) => s.setSelectedCity);
 
   const handleSelect = (cityId: CityId, name: string) => {
-    updateSharedStateLocal({ selectedCity: cityId }, "Pakistan 3D map");
-    toast.success(`Shared state scope: ${name}`);
+    setSelectedCity(cityId);
+    toast.success(`City scope: ${name}`);
   };
 
   return (
@@ -151,8 +151,8 @@ export function PakistanCityMap() {
 
 /** Six-city climate & demand strip with real Wikimedia city landmark photos and sparklines. */
 export function CityEnergyStrip() {
-  const selectedCity = useAguiStore((s) => s.sharedState.selectedCity);
-  const updateSharedStateLocal = useAguiStore((s) => s.updateSharedStateLocal);
+  const selectedCity = useAppStore((s) => s.selectedCity);
+  const setSelectedCity = useAppStore((s) => s.setSelectedCity);
 
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -163,11 +163,8 @@ export function CityEnergyStrip() {
           index={index}
           active={selectedCity === city.id}
           onSelect={() => {
-            updateSharedStateLocal(
-              { selectedCity: city.id },
-              "City energy strip"
-            );
-            toast.success(`Shared state scope: ${city.name}`);
+            setSelectedCity(city.id);
+            toast.success(`City scope: ${city.name}`);
           }}
         />
       ))}

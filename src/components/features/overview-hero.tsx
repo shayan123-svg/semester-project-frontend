@@ -1,7 +1,5 @@
-import { BarChart3 } from "lucide-react";
-
 /**
- * Overview page hero: icon tile, page title, subtitle and a real Islamabad +
+ * Overview page hero: project logo, page title, subtitle and a real Islamabad +
  * Margalla Hills + Faisal Mosque photograph faded seamlessly into the canvas.
  */
 export function OverviewHero({
@@ -26,9 +24,12 @@ export function OverviewHero({
       </div>
       <div className="relative flex max-w-[640px] flex-col gap-3 py-2">
         <div className="flex items-center gap-3.5">
-          <span className="btn-primary-glass flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-primary-foreground">
-            <BarChart3 className="h-5 w-5" aria-hidden="true" />
-          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/rewdp-logo.png"
+            alt="REWD-P Grid project logo"
+            className="h-12 w-12 shrink-0 rounded-2xl shadow-md"
+          />
           <h1 className="text-[26px] font-semibold tracking-[-0.02em] text-foreground sm:text-[30px]">
             {title}
           </h1>
